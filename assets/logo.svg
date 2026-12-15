@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 157 200" role="img" aria-label="Hercules Stainless Steel">
+  <!-- The Hercules logo. Only the blue is drawn: everything else, including
+       the two chevron stripes, is see-through. -->
+  <g fill="none" stroke="#0a4d94" stroke-width="4.4" stroke-linejoin="round">
+    <rect x="25.47" y="17.45" width="8.55" height="161.75"/>
+    <rect x="121.09" y="17.45" width="8.82" height="161.75"/>
+  </g>
+  <path fill="#0a4d94" d="M42.07 15.25H113.15V103.46L77.61 80.5L42.07 103.46ZM42.07 108.94L77.61 85.98L113.15 108.94V114.39L77.61 91.43L42.07 114.39ZM42.07 119.87L77.61 96.91L113.15 119.87V181.4H42.07Z"/>
+</svg>

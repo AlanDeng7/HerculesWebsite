@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!-- SETUP ONLY, not part of the website. Makes the product pictures on the
+     front page's "What we make" cards from the 3D models.
+     Open this file in Chrome, wait a moment, then right-click each picture
+     and "Save image as..." into assets/products, with the name shown under it. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <title>Product pictures</title>
+  <style>
+    body { margin: 24px; font: 15px/1.4 system-ui, sans-serif; color: #17222d; }
+    #stage { position: fixed; left: -5000px; top: 0; width: 1200px; height: 900px; }
+    #pictures { display: flex; flex-wrap: wrap; gap: 24px; }
+    figure { margin: 0; }
+    figure img { display: block; height: 220px; outline: 1px solid #d3dae2; }
+  </style>
+</head>
+<body>
+  <h1>Product pictures</h1>
+  <p>Right-click a picture, choose "Save image as...", and save it into <code>assets/products</code> with the name shown.</p>
+  <div id="pictures"></div>
+  <div id="stage"></div>
+
+  <script src="../lib/three.min.js"></script>
+  <script src="../lib/OrbitControls.js"></script>
+  <script src="../app/registry.js"></script>
+  <script src="../templates/work-table.js"></script>
+  <script src="../templates/sink.js"></script>
+  <script src="../templates/shelf.js"></script>
+  <script src="../templates/air-duct.js"></script>
+  <script src="../app/viewer.js"></script>
+  <script src="product-pictures.js"></script>
+</body>
+</html>

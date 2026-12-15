@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!-- The shop's view of a customer's design: opened from the "3D model" link
+     in the quote-requests sheet. Not linked from the website, and hidden from search engines.
+     The design itself is in the web address, after the "?". -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Customer design | Hercules Stainless Steel</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <meta name="theme-color" content="#0a4d94">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="shop.css">
+</head>
+<body class="shop">
+  <header class="top-bar">
+    <a class="brand" href="./">
+      <img class="logo" src="assets/logo.svg" alt="">
+      <span>
+        <span>Hercules Stainless Steel</span>
+        <small>Customer design</small>
+      </span>
+    </a>
+    <div class="shop-tabs" role="tablist" aria-label="Show">
+      <button type="button" role="tab" id="tab-model" aria-controls="model-panel" aria-selected="true">3D model</button>
+      <button type="button" role="tab" id="tab-drawing" aria-controls="drawing-panel" aria-selected="false" tabindex="-1">Drawing</button>
+    </div>
+  </header>
+
+  <main>
+    <p class="shop-problem" id="problem" hidden></p>
+
+    <section class="model-panel" id="model-panel" role="tabpanel" aria-labelledby="tab-model">
+      <div class="shop-stage">
+        <div id="viewer"></div>
+        <div class="view-buttons">
+          <button type="button" id="reset-view">Reset view</button>
+          <div class="view-list" role="group" aria-label="Look from">
+            <button type="button" data-view="front">Front</button>
+            <button type="button" data-view="left">Left</button>
+            <button type="button" data-view="right">Right</button>
+            <button type="button" data-view="back">Back</button>
+            <button type="button" data-view="top">Top</button>
+          </div>
+        </div>
+        <p class="shop-hint">Drag to turn · scroll or pinch to zoom · right-drag to move</p>
+      </div>
+      <aside class="shop-details">
+        <h1 id="product-name"></h1>
+        <label class="shop-switch"><input type="checkbox" id="show-dimensions" checked> Show dimensions</label>
+        <form id="design-form" novalidate>
+          <ul id="details"></ul>
+          <p class="shop-form-problem" id="form-problem" role="alert" hidden></p>
+          <div class="shop-actions">
+            <button type="submit" class="shop-button quiet" id="update-model">Update model</button>
+            <button type="button" class="shop-button" id="open-drawing">Make drawing</button>
+          </div>
+        </form>
+      </aside>
+    </section>
+
+    <section class="drawing-panel" id="drawing-panel" role="tabpanel" aria-labelledby="tab-drawing" hidden>
+      <div class="drawing-bar">
+        <p>Click the notes or any box in the title block to type in it before printing.</p>
+        <button type="button" class="shop-button" id="print">Print / Save as PDF</button>
+      </div>
+      <div class="sheet-frame" id="sheet-frame"></div>
+    </section>
+  </main>
+
+  <script src="lib/three.min.js"></script>
+  <script src="lib/OrbitControls.js"></script>
+  <script src="app/registry.js"></script>
+  <script src="templates/work-table.js"></script>
+  <script src="templates/sink.js"></script>
+  <script src="templates/shelf.js"></script>
+  <script src="templates/air-duct.js"></script>
+  <script src="templates/handrail.js"></script>
+  <script src="app/design-code.js"></script>
+  <script src="app/viewer.js"></script>
+  <script src="app/drawing.js"></script>
+  <script src="app/shop.js"></script>
+</body>
+</html>

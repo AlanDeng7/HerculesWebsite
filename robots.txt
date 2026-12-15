@@ -1,0 +1,5 @@
+# Tells search engines they're welcome to read the whole site, and where the sitemap is.
+User-agent: *
+Allow: /
+
+Sitemap: https://herculesstainlesssteel.ca/sitemap.xml

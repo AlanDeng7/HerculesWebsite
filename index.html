@@ -1,191 +1,509 @@
 <!DOCTYPE html>
+<!-- The website's front page. Double-click this file to open it.
+     Text marked data-say="..." is replaced from app/language.js. -->
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hercules 鑽石不銹鋼</title>
-    <link rel="stylesheet" href="src/template/style.css" />
-    <link rel="icon" type="image/x-icon" href="/src/resource/imgs/Hercules Logo.png">
-  </head>
-  
-  <body>
-    <nav class="navbar" id="home">
-      <div class="nav-zone left">
-        <a href="#" class="logo" data-key="logo_name">HERCULES</a>
-      </div>
-      <div class="nav-zone center">
-        <a href="#" class="logo-link">
-          <img
-          src="src/resource/imgs/Hercules Logo.png"
-          alt="Hercules Logo"
-          class="logo-img"/>
-        </a>
-      </div>
-      <div class="nav-zone right">
-        <div class="lang-switch">
-          <span id="en-btn" class="lang-btn" onclick="setLanguage('en')">EN</span>
-          <span class="separator">|</span>
-          <span id="zh-btn" class="lang-btn" onclick="setLanguage('zh')">中文</span>
-        </div>
-      </div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-say="siteTitle">Hercules Stainless Steel | Custom stainless steel in Scarborough</title>
+  <meta name="description" content="Custom stainless steel work tables, sinks, shelves, cabinets, kitchen hoods, handrails and air ducts, made in Scarborough, Ontario. Design your table in 3D and get a quote.">
+  <link rel="canonical" href="https://herculesstainlesssteel.ca/">
+  <!-- Google Search Console: paste the verification tag Google gives you here. -->
+
+  <!-- Icons for browser tabs and phone home screens -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#0a4d94">
+
+  <!-- The picture, title and text shown when the link is shared (WhatsApp, WeChat, Facebook, texts) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://herculesstainlesssteel.ca/">
+  <meta property="og:site_name" content="Hercules Stainless Steel">
+  <meta property="og:title" content="Hercules Stainless Steel | Custom stainless steel in Scarborough">
+  <meta property="og:description" content="Custom stainless steel work tables, sinks, shelves and more, built to your size. Design yours in 3D and get a quote.">
+  <meta property="og:image" content="https://herculesstainlesssteel.ca/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A stainless steel work table shown in 3D, with Hercules Stainless Steel's name">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hercules Stainless Steel | Custom stainless steel in Scarborough">
+  <meta name="twitter:description" content="Custom stainless steel work tables, sinks, shelves and more, built to your size. Design yours in 3D and get a quote.">
+  <meta name="twitter:image" content="https://herculesstainlesssteel.ca/assets/share.jpg">
+  <meta name="twitter:image:alt" content="A stainless steel work table shown in 3D, with Hercules Stainless Steel's name">
+
+  <!-- Business details for Google: what we are, where, phone and hours.
+       Keep these the same as your Google Business Profile. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": "https://herculesstainlesssteel.ca/#business",
+    "name": "Hercules Stainless Steel Fabrication Inc.",
+    "alternateName": ["Hercules Stainless Steel", "鑽石不銹鋼"],
+    "description": "Custom stainless steel fabrication: work tables, sinks, shelves, cabinets, kitchen hoods, handrails, air ducts and repairs.",
+    "url": "https://herculesstainlesssteel.ca/",
+    "logo": "https://herculesstainlesssteel.ca/assets/logo.png",
+    "image": "https://herculesstainlesssteel.ca/assets/share.jpg",
+    "telephone": "+1-647-993-8132",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "60 Nugget Ave, Unit 1",
+      "addressLocality": "Scarborough",
+      "addressRegion": "ON",
+      "postalCode": "M1S 3A9",
+      "addressCountry": "CA"
+    },
+    "geo": { "@type": "GeoCoordinates", "latitude": 43.7927822, "longitude": -79.2627650 },
+    "hasMap": "https://www.google.com/maps/search/?api=1&query=60+Nugget+Ave+Unit+1+Scarborough+ON+M1S+3A9",
+    "areaServed": "Greater Toronto Area",
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "09:00",
+      "closes": "17:00"
+    }],
+    "knowsLanguage": ["en", "zh"]
+  }
+  </script>
+
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+  <header class="top-bar">
+    <a class="brand" href="#top">
+      <img class="logo" src="assets/logo.svg" alt="">
+      <span>
+        <span data-say="company">Hercules Stainless Steel</span>
+        <small data-say="tagline">Stainless Steel Products &amp; Kitchenware Manufacturing</small>
+      </span>
+    </a>
+    <nav class="top-links" id="top-links" aria-label="Main">
+      <a href="#design-work-table" data-say="navDesign">Design in 3D</a>
+      <a href="#products-list" data-say="navProducts">Products</a>
+      <a href="#contact" data-say="contact">Contact us</a>
     </nav>
-
-    <header class="hero">
-      <div class="hero-content">
-        <h1 data-key="hero_title"></h1>
-        <p data-key="hero_subtitle"></p>
-        <a href="#contact" class="button-style" data-key="send_quote"></a>
-      </div>
-    </header>
-
-<section class="services" id="services">
-  <div class="container">
-    <!-- The grid should be the DIRECT parent of the cards -->
-    <div class="services-grid">
-      
-      <div class="service-card">
-        <h3 data-key="service1_title">Stainless Steel Kitchen Sinks</h3>
-        <p data-key="service1_desc"></p>
-        <img src="/src/resource/imgs/Products/sink.jpg" class="service-img-static" />
-      </div>
-
-      <div class="service-card">
-        <h3 data-key="service2_title">Stainless Steel Work Table</h3>
-        <p data-key="service2_desc"></p>
-        <img src="/src/resource/imgs/Products/work table.jpg" class="service-img-static" />
-      </div>
-
-      <div class="service-card">
-        <h3 data-key="service3_title">Stainless Steel Shelf</h3>
-        <p data-key="service3_desc"></p>
-        <img src="/src/resource/imgs/Products/shelf.png" class="service-img-static" />
-      </div>
-
-      <div class="service-card">
-        <h3 data-key="service4_title">Stainless Steel Cabinets</h3>
-        <p data-key="service4_desc"></p>
-        <img src="/src/resource/imgs/Products/cabinet.jpg" class="service-img-static" />
-      </div>
-
-      <div class="service-card">
-        <h3 data-key="service5_title">Kitchen Hood</h3>
-        <p data-key="service5_desc"></p>
-        <img src="/src/resource/imgs/Products/kitchen hood.jpg" class="service-img-static" />
-      </div>
-
-      <div class="service-card">
-        <h3 data-key="service6_title">Handrails</h3>
-        <p data-key="service6_desc"></p>
-        <img src="/src/resource/imgs/Products/handrail.jpg" class="service-img-static" />
-      </div>
-
-      <div class="service-card">
-        <h3 data-key="service7_title">Air Ducts</h3>
-        <p data-key="service7_desc"></p>
-        <img src="/src/resource/imgs/Products/air duct.jpg" class="service-img-static" />
-      </div>
-
-      <div class="service-card">
-        <h3 data-key="service8_title">Stainless Steel Grill</h3>
-        <p data-key="service8_desc"></p>
-        <img src="/src/resource/imgs/Products/grill.jpg" class="service-img-static" />
-      </div>
-
+    <button type="button" class="button top-quote" data-quote="any" data-say="getQuote">Get a quote</button>
+    <div class="languages" id="languages" role="group" aria-label="Language">
+      <button type="button" data-language="en" lang="en">English</button>
+      <button type="button" data-language="zh" lang="zh-CN">简体中文</button>
     </div>
-  </div>
-</section>
+  </header>
 
+  <main id="top">
 
-    <section class="contact-section" id="contact">
-      <div class="container">
-        <h2 class="section-title"></h2>
+    <!-- DESIGNER: the 3D table -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1 data-say="headline">Custom stainless steel, built to your size</h1>
+        <p data-say="intro">Set your sizes and see it in 3D.</p>
+      </div>
+      <div class="design-text">
+        <div>
+          <a href="#products-list" data-say="backToProducts">← All products</a>
+          <h1 data-say="designBuild">Design your build</h1>
+        </div>
+        <div id="products" data-ready-only></div>
+      </div>
 
-        <div class="contact-wrapper">
-          <div class="contact-info-panel">
-            <h3 data-key="nav_contact"></h3>
-            <div class="info-item">
-              <span>📍</span> 
-              <p>60 Nugget Ave, Unit 1, Scarborough, ON M1S 3A9</p>
-            </div>
-
-            <div class="info-item">
-              <span>📧</span>
-              <p><a href="mailto:HerculesSSF@gmail.com">HerculesSSF@gmail.com</a></p>
-            </div>
-
-           <div class="info-item">
-              <span>📱</span>
-              <p>Phone (ENG): <a href="tel:(647)-993-8132">(647)-993-8132</a></p>
-            </div>
-
-            <div class="info-item">
-              <span>📱</span>
-              <p>Phone (中): <a href="tel:(647)-403-8132">(647)-403-8132</a></p>
-            </div>
-          </div>
-
-          <div class="contact-map-panel">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2880.040039726795!2d-79.26276501201696!3d43.792782196568716!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89d4d1c9876dc5bb%3A0x8ecd57e15f0fc2fa!2sHercules%20Stainless%20steel%20fabrication%20Inc.!5e0!3m2!1sen!2sca!4v1778253243283!5m2!1sen!2sca"
-              width="100%"
-              height="500"
-              style="border: 0; border-radius: 8px"
-              allowfullscreen=""
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-            >
-            </iframe>
+      <div class="stage">
+        <div id="viewer" data-embedded></div>
+        <p id="message" role="alert" hidden></p>
+        <div class="stage-bar">
+          <span data-say="dragHelp">Drag to turn</span>
+        </div>
+        <!-- Our name on the model, so screenshots of a design carry it -->
+        <div class="stage-mark" aria-hidden="true">
+          <svg viewBox="23 15 111 168" focusable="false">
+            <g fill="none" stroke="currentColor" stroke-width="4.4" stroke-linejoin="round">
+              <rect x="25.47" y="17.45" width="8.55" height="161.75"/>
+              <rect x="121.09" y="17.45" width="8.82" height="161.75"/>
+            </g>
+            <path fill="currentColor" d="M42.07 15.25H113.15V103.46L77.61 80.5L42.07 103.46ZM42.07 108.94L77.61 85.98L113.15 108.94V114.39L77.61 91.43L42.07 114.39ZM42.07 119.87L77.61 96.91L113.15 119.87V181.4H42.07Z"/>
+          </svg>
+          <span>
+            <strong>Hercules Stainless Steel</strong>
+            <span lang="zh-CN">鑽石不銹鋼</span>
+          </span>
+        </div>
+        <div class="view-buttons">
+          <button type="button" id="reset-view" data-say="resetView">Reset view</button>
+          <div class="view-list">
+            <button type="button" data-view="top" data-say="topView">Top</button>
+            <button type="button" data-view="front" data-say="frontView">Front</button>
+            <button type="button" data-view="left" data-say="leftView">Left</button>
+            <button type="button" data-view="right" data-say="rightView">Right</button>
+            <button type="button" data-view="back" data-say="backView">Back</button>
           </div>
         </div>
+      </div>
+
+      <form id="form" class="designer">
+        <div class="designer-top">
+          <h2 id="product-name"></h2>
+          <div id="dimension-switch"></div>
+        </div>
+        <div id="fields" data-sliders></div>
+        <div id="choices"></div>
+        <div id="options-section"><div id="options"></div></div>
+        <!-- Front page only: more settings are on the "Design in 3D" page -->
+        <p class="more-options">
+          <span data-say="moreOptions">Want three-tier shelves, a taller backsplash or other options?</span>
+          <a href="#all-options" data-say="seeAllOptions">See all options ↓</a>
+        </p>
+        <p class="preview-note" data-say="previewNote">The 3D preview is for reference. Final sizes are confirmed with your quote.</p>
+        <button type="button" class="button" data-quote="design" data-say="quoteDesign">Get a quote for this design</button>
+        <p class="something-else">
+          <span data-say="somethingElse">Need something else?</span>
+          <button type="button" class="link" data-quote="" data-say="askUs">Ask us for a quote</button>
+        </p>
+      </form>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="products" id="products-list">
+      <!-- "See all options" scrolls here: the same place as "Products" in the top bar -->
+      <span id="all-options" class="jump-point"></span>
+      <h2 data-say="whatWeMake">What we make</h2>
+      <div class="cards">
+        <!-- First row: products with a 3D designer -->
+        <article class="card" id="work-tables">
+          <img src="assets/products/work-table.jpg" alt="" data-say-alt="tablesAlt" loading="lazy" decoding="async">
+          <h3 id="card-tables" data-say="tables">Work tables</h3>
+          <p data-say="tablesText"></p>
+          <a class="button quiet" aria-describedby="card-tables" href="#design-work-table" data-say="designYours">Design yours in 3D</a>
+        </article>
+        <article class="card">
+          <img src="assets/products/sink.jpg" alt="" data-say-alt="sinksAlt" loading="lazy" decoding="async">
+          <h3 id="card-sinks" data-say="sinks">Kitchen sinks</h3>
+          <p data-say="sinksText"></p>
+          <a class="button quiet" aria-describedby="card-sinks" href="#design-sink" data-say="designYours">Design yours in 3D</a>
+        </article>
+        <article class="card">
+          <img src="assets/products/shelf.jpg" alt="" data-say-alt="shelvesAlt" loading="lazy" decoding="async">
+          <h3 id="card-shelves" data-say="shelves">Shelves</h3>
+          <p data-say="shelvesText"></p>
+          <a class="button quiet" aria-describedby="card-shelves" href="#design-shelf" data-say="designYours">Design yours in 3D</a>
+        </article>
+        <article class="card">
+          <img src="assets/products/air-duct.jpg" alt="" data-say-alt="ductsAlt" loading="lazy" decoding="async">
+          <h3 id="card-ducts" data-say="ducts">Air ducts</h3>
+          <p data-say="ductsText"></p>
+          <a class="button quiet" aria-describedby="card-ducts" href="#design-air-duct" data-say="designYours">Design yours in 3D</a>
+        </article>
+
+        <!-- Second row: quote only -->
+        <article class="card">
+          <img src="assets/products/cabinet.jpg" alt="" data-say-alt="cabinetsAlt" loading="lazy" decoding="async">
+          <h3 id="card-cabinets" data-say="cabinets">Cabinets</h3>
+          <p data-say="cabinetsText"></p>
+          <button type="button" class="button quiet" aria-describedby="card-cabinets" data-quote="cabinets" data-say="getQuote">Get a quote</button>
+        </article>
+        <article class="card">
+          <img src="assets/products/kitchen-hood.jpg" alt="" data-say-alt="hoodsAlt" loading="lazy" decoding="async">
+          <h3 id="card-hoods" data-say="hoods">Kitchen hoods</h3>
+          <p data-say="hoodsText"></p>
+          <button type="button" class="button quiet" aria-describedby="card-hoods" data-quote="hoods" data-say="getQuote">Get a quote</button>
+        </article>
+        <article class="card">
+          <img src="assets/products/handrail.jpg" alt="" data-say-alt="handrailsAlt" loading="lazy" decoding="async">
+          <h3 id="card-handrails" data-say="handrails">Handrails</h3>
+          <p data-say="handrailsText"></p>
+          <button type="button" class="button quiet" aria-describedby="card-handrails" data-quote="handrails" data-say="getQuote">Get a quote</button>
+        </article>
+        <article class="card">
+          <img src="assets/products/custom-work.jpg" alt="" data-say-alt="repairsAlt" loading="lazy" decoding="async">
+          <h3 id="card-repairs" data-say="repairs">Repairs and more</h3>
+          <p data-say="repairsText"></p>
+          <button type="button" class="button quiet" aria-describedby="card-repairs" data-quote="repairs" data-say="getQuote">Get a quote</button>
+        </article>
       </div>
     </section>
 
-    <footer class="footer">
-      <div class="footer-container">
-        <div class="footer-info">
-          <h2
-            class="logo"
-            style="color: var(--primary-blue)"
-            data-key="hero_title"
-          ></h2>
-          <br />
-          <p data-key="hero_subtitle"></p>
-        </div>
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <div class="contact-text">
+        <h2 data-say="contact">Contact us</h2>
+        <dl>
+          <div><dt data-say="phone">Phone number</dt><dd><a href="tel:+16479938132">(647) 993-8132</a></dd></div>
+          <div><dt data-say="email">Email</dt><dd><a data-email></a></dd></div>
+          <div><dt data-say="shop">Shop</dt><dd>60 Nugget Ave, Unit 1, Scarborough, ON M1S 3A9</dd></div>
+        </dl>
+        <button type="button" class="button light" data-quote="" data-say="getQuote">Get a quote</button>
+      </div>
+      <iframe title="Map to Hercules Stainless Steel, 60 Nugget Ave, Scarborough" data-say-title="mapTitle" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2880.040039726795!2d-79.26276501201696!3d43.792782196568716!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89d4d1c9876dc5bb%3A0x8ecd57e15f0fc2fa!2sHercules%20Stainless%20steel%20fabrication%20Inc.!5e0!3m2!1sen!2sca!4v1778253243283!5m2!1sen!2sca"></iframe>
+    </section>
+  </main>
 
-        <div class="footer-contact">
-          <h3 data-key="nav_contact">Contact Us</h3>
-          <p>📍 60 Nugget Ave, Unit 1, Scarborough, ON M1S 3A9</p>
-          <p>
-            📧
-            <a
-              href="mailto:herculesssf@gmail.com"
-              style="color: inherit; text-decoration: none"
-              >HerculesSSF@gmail.com</a
-            >
-          </p>
-          <p>
-            📞 Phone (EN):
-            <a
-              href="(647)-993-8132"
-              style="color: inherit; text-decoration: none"
-              >(647)-993-8132</a
-            >
-          </p>
-          <p>
-            📱 Phone (中):
-            <a
-              href="tel:(647)-403-8132"
-              style="color: inherit; text-decoration: none"
-              >(647)-403-8132</a
-            >
-          </p>
+  <!-- FOOTER: who we are, quick links, how to reach us. Placeholder wording is marked below. -->
+  <footer class="footer">
+    <div class="footer-columns">
+      <div class="footer-about">
+        <a class="footer-brand" href="#top">
+          <img src="assets/logo.svg" alt="">
+          <span data-say="company">Hercules Stainless Steel</span>
+        </a>
+        <!-- Placeholder: change to your own words -->
+        <p data-say="footAbout">Custom stainless steel fabrication in Scarborough, Ontario, for restaurants, kitchens and businesses across the Greater Toronto Area.</p>
+        <button type="button" class="button light" data-quote="any" data-say="getQuote">Get a quote</button>
+      </div>
+
+      <nav aria-labelledby="foot-design">
+        <h2 id="foot-design" data-say="navDesign">Design in 3D</h2>
+        <ul>
+          <li><a href="#design-work-table" data-say="tables">Work tables</a></li>
+          <li><a href="#design-sink" data-say="sinks">Kitchen sinks</a></li>
+          <li><a href="#design-shelf" data-say="shelves">Shelves</a></li>
+          <li><a href="#design-air-duct" data-say="ducts">Air ducts</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="foot-more">
+        <h2 id="foot-more" data-say="footMore">More products</h2>
+        <ul>
+          <li><button type="button" data-quote="cabinets" data-say="cabinets">Cabinets</button></li>
+          <li><button type="button" data-quote="hoods" data-say="hoods">Kitchen hoods</button></li>
+          <li><button type="button" data-quote="handrails" data-say="handrails">Handrails</button></li>
+          <li><button type="button" data-quote="repairs" data-say="repairs">Repairs and more</button></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2 data-say="contact">Contact us</h2>
+        <ul>
+          <li><a href="tel:+16479938132">(647) 993-8132</a></li>
+          <li><a data-email></a></li>
+          <li>60 Nugget Ave, Unit 1<br>Scarborough, ON M1S 3A9</li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=60+Nugget+Ave+Unit+1+Scarborough+ON+M1S+3A9" target="_blank" rel="noopener" data-say="directions">Get directions</a></li>
+          <li><span data-say="hours">Hours</span>: <span data-say="hoursText">Mon–Fri, 9 am – 5 pm</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Hercules Stainless Steel Fabrication Inc. <span data-say="rights">All rights reserved.</span></p>
+      <div class="footer-links">
+        <button type="button" data-open="privacy" data-say="privacy">Privacy</button>
+        <button type="button" data-open="terms" data-say="terms">Terms of use</button>
+        <button type="button" data-open="accessibility" data-say="accessibility">Accessibility</button>
+        <button type="button" data-cookie-settings data-say="cookieSettings">Cookie settings</button>
+        <a href="#top" data-say="backToTop">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- COOKIE NOTICE: shown until the visitor picks. Runs from app/analytics.js -->
+  <div class="cookie-notice" id="cookie-notice" role="region" aria-labelledby="cookie-title" hidden>
+    <button type="button" class="close" id="cookie-close" data-say-label="close" aria-label="Close">×</button>
+    <h2 id="cookie-title" data-say="cookieTitle">Cookies</h2>
+    <p>
+      <span data-say="cookieText">We'd like to use cookies to count visits and see which products people look at. They don't tell us who you are.</span>
+      <button type="button" class="link" data-open="privacy" data-say="privacyMore">Learn more</button>
+    </p>
+    <div class="cookie-buttons">
+      <button type="button" class="button quiet" id="cookie-no" data-say="cookieNo">Decline</button>
+      <button type="button" class="button" id="cookie-yes" data-say="cookieYes">Accept</button>
+    </div>
+  </div>
+
+  <!-- NOTES: privacy, terms of use and accessibility. They open from the footer.
+       Have a lawyer read these before relying on them. -->
+  <dialog id="privacy" class="note" aria-labelledby="privacy-title">
+    <button type="button" class="close" data-close data-say-label="close" aria-label="Close">×</button>
+    <h2 id="privacy-title" data-say="privacy">Privacy</h2>
+    <div class="note-text only-en" lang="en">
+      <h3>What we collect</h3>
+      <p>When you send a quote request, we get what you type into the form: your name, phone number, email, the product and sizes you chose, and your message. We only ask for what we need to reply.</p>
+      <h3>Why</h3>
+      <p>Only to reply to you, prepare your quote and do the work you order. We don't sell your information or share it with anyone, except Google, which stores and delivers it for us (see below). We won't add you to a mailing list or send you ads.</p>
+      <h3>Where it's kept, and for how long</h3>
+      <p>Quote requests are saved in a Google Sheets spreadsheet that only our staff can open, and we get a copy by Gmail. Google may store this information outside Canada, including in the United States. We keep quote requests as long as we need them for your quote, your order and the business records the law requires us to keep, and then delete them.</p>
+      <h3>Cookies and visitor stats</h3>
+      <p>If you accept cookies, we use Google Analytics to count visits and see which products people look at. It doesn't tell us who you are. Google processes this information, including in the United States. If you decline, it doesn't run. The map on this page comes from Google Maps, which may use its own cookies. This site also remembers your language and your cookie choice in your browser; that stays on your device.</p>
+      <h3>Your choices</h3>
+      <p>To see, correct or delete what you've sent us, or to ask a privacy question, email <a data-email></a> or call (647) 993-8132. You can change your cookie choice any time with "Cookie settings" at the bottom of the page.</p>
+      <p class="note-date">Last updated: December 2026</p>
+    </div>
+    <div class="note-text only-zh" lang="zh-CN">
+      <h3>我们收集的信息</h3>
+      <p>当您提交询价时，我们会收到您在表格中填写的内容：姓名、电话号码、邮箱、所选产品和尺寸，以及您的留言。我们只收集回复您所需的信息。</p>
+      <h3>用途</h3>
+      <p>仅用于回复您、准备报价以及完成您订购的工作。我们不会出售或与他人分享您的信息，但为我们保存和传送信息的 Google 除外（见下文）。我们不会将您加入邮件列表或向您发送广告。</p>
+      <h3>信息存放地点及保存期限</h3>
+      <p>询价信息保存在只有我们员工才能打开的 Google 表格（Google Sheets）中，我们也会通过 Gmail 收到一份副本。Google 可能将这些信息存放在加拿大境外，包括美国。我们只在报价、订单及法律要求的业务记录所需期间保存询价信息，之后予以删除。</p>
+      <h3>Cookie 和访问统计</h3>
+      <p>如果您接受 Cookie，我们会使用 Google Analytics 统计访问次数，了解访客浏览了哪些产品。它不会告诉我们您是谁。Google 会处理这些信息，包括在美国。如果您拒绝，则不会启用。本页的地图来自 Google 地图，它可能会使用自己的 Cookie。本网站还会在您的浏览器中记住您选择的语言和 Cookie 设置，这些信息只保存在您的设备上。</p>
+      <h3>您的选择</h3>
+      <p>如需查看、更正或删除您发送给我们的信息，或有任何隐私问题，请发邮件至 <a data-email></a> 或致电 (647) 993-8132。您可以随时通过页面底部的“Cookie 设置”更改您的选择。</p>
+      <p class="note-date">最后更新：2026 年 12 月</p>
+    </div>
+  </dialog>
+
+  <dialog id="terms" class="note" aria-labelledby="terms-title">
+    <button type="button" class="close" data-close data-say-label="close" aria-label="Close">×</button>
+    <h2 id="terms-title" data-say="terms">Terms of use</h2>
+    <div class="note-text only-en" lang="en">
+      <h3>About this site</h3>
+      <p>This site is run by Hercules Stainless Steel Fabrication Inc., 60 Nugget Ave, Unit 1, Scarborough, Ontario. It shows what we make and lets you ask for a quote. We may change the site or these terms at any time.</p>
+      <h3>The 3D designer and quotes</h3>
+      <p>The 3D designer is a preview to help describe what you need. It isn't a shop drawing, a price or an offer. Sending a request doesn't create an order. Sizes, materials, price, delivery, payment, deposits, cancellations, refunds and warranty are only set in a written quote or invoice from us, and those written terms apply to your order.</p>
+      <h3>How ordering works</h3>
+      <ol>
+        <li><strong>Quote.</strong> We send a written quote showing the price before tax, the HST (13%) and the total. A quote is valid for 7 days.</li>
+        <li><strong>Design sign-off.</strong> Before we take any deposit, you review and sign the final design and sizes. Work starts only after sign-off and deposit.</li>
+        <li><strong>Deposit.</strong> For orders over $5,000 (before HST), we ask for a deposit of half the price before tax, and the rest is due on delivery. For orders of $5,000 or less, we ask for payment in full. Because every item is made to your signed design, deposits are non-refundable.</li>
+        <li><strong>Changes.</strong> Changes after sign-off may add cost and time. We confirm both in writing before making them.</li>
+        <li><strong>Final sale.</strong> Custom items are final sale, with no returns or exchanges, and we don't offer an extended warranty. This doesn't affect your rights under Ontario law if an item is defective or not made to the signed design.</li>
+      </ol>
+      <h3>Pictures and information</h3>
+      <p>We try to keep this site accurate, but pictures are examples and finished products can differ. If something on the site doesn't match your written quote, the written quote applies.</p>
+      <h3>Our content</h3>
+      <p>The text, pictures, logo and 3D designer on this site belong to Hercules Stainless Steel Fabrication Inc. or are used with permission. Please don't copy them without asking us.</p>
+      <h3>Other services</h3>
+      <p>The map is provided by Google Maps, and links may take you to other sites. We aren't responsible for those services.</p>
+      <h3>Responsibility</h3>
+      <p>As far as the law allows, we aren't responsible for losses that come from using this site. Nothing here limits your rights under Ontario's consumer protection laws.</p>
+      <h3>Law</h3>
+      <p>These terms are governed by the laws of Ontario and of Canada that apply there.</p>
+      <p>Questions? Email <a data-email></a> or call (647) 993-8132.</p>
+      <p class="note-date">Last updated: December 2026</p>
+    </div>
+    <div class="note-text only-zh" lang="zh-CN">
+      <h3>关于本网站</h3>
+      <p>本网站由 Hercules Stainless Steel Fabrication Inc.（安大略省士嘉堡 60 Nugget Ave, Unit 1）运营，用于介绍我们的产品并接受询价。我们可能随时更改本网站或本条款。</p>
+      <h3>3D 设计工具与报价</h3>
+      <p>3D 设计工具仅为预览，帮助您说明需求，并非施工图、价格或要约。提交询价不构成订单。尺寸、材料、价格、交货、付款、定金、取消、退款和保修，仅以我们出具的书面报价或发票为准，您的订单适用该书面条款。</p>
+      <h3>订购流程</h3>
+      <ol>
+        <li><strong>报价。</strong>我们会发送书面报价，列明税前价格、HST（13%）和总价。报价有效期为 7 天。</li>
+        <li><strong>确认设计。</strong>收取定金前，您需审核并签字确认最终设计和尺寸。签字确认并收到定金后，我们才开始制作。</li>
+        <li><strong>定金。</strong>订单金额超过 $5,000（税前）的，需支付税前价格的一半作为定金，余款在交货时付清；$5,000 或以下的订单，需全额付款。由于每件产品都按您签字确认的设计定制，定金不予退还。</li>
+        <li><strong>更改。</strong>签字确认后如有更改，可能会增加费用和时间。我们会在更改前以书面形式与您确认。</li>
+        <li><strong>最终销售。</strong>定制产品一经售出，不退不换，我们也不提供延长保修。如产品有缺陷或未按签字确认的设计制作，您仍享有安大略省法律规定的权利。</li>
+      </ol>
+      <h3>图片与信息</h3>
+      <p>我们尽力确保网站内容准确，但图片仅为示例，成品可能有所不同。如网站内容与您的书面报价不一致，以书面报价为准。</p>
+      <h3>网站内容</h3>
+      <p>本网站的文字、图片、标志和 3D 设计工具归 Hercules Stainless Steel Fabrication Inc. 所有或经授权使用。未经我们同意，请勿复制。</p>
+      <h3>第三方服务</h3>
+      <p>地图由 Google 地图提供，部分链接可能会转到其他网站。我们不对这些服务负责。</p>
+      <h3>责任</h3>
+      <p>在法律允许的范围内，我们不对因使用本网站而造成的损失负责。本条款不限制您根据安大略省消费者保护法律享有的权利。</p>
+      <h3>适用法律</h3>
+      <p>本条款受安大略省法律及在当地适用的加拿大法律管辖。</p>
+      <p>如有疑问，请发邮件至 <a data-email></a> 或致电 (647) 993-8132。</p>
+      <p class="note-date">最后更新：2026 年 12 月</p>
+    </div>
+  </dialog>
+
+  <dialog id="accessibility" class="note" aria-labelledby="accessibility-title">
+    <button type="button" class="close" data-close data-say-label="close" aria-label="Close">×</button>
+    <h2 id="accessibility-title" data-say="accessibility">Accessibility</h2>
+    <div class="note-text only-en" lang="en">
+      <p>We want everyone to be able to use this site. It works with a keyboard and with screen readers, its text is easy to read against the background, and it keeps animation to a minimum if you've asked your device for less motion. The 3D model can be turned with the Top, Front, Left, Right and Back buttons as well as with a mouse or finger.</p>
+      <p>If anything on the site is hard to use, or you'd like information in another format, call (647) 993-8132 or email <a data-email></a>, and we'll help you and fix the problem.</p>
+    </div>
+    <div class="note-text only-zh" lang="zh-CN">
+      <p>我们希望每个人都能方便地使用本网站。网站支持键盘和屏幕阅读器操作，文字与背景对比清晰；如果您在设备上设置了减少动画，网站也会尽量减少动画效果。除了用鼠标或手指拖动，您还可以用“俯视、正视、左视、右视、后视”按钮查看 3D 模型。</p>
+      <p>如果网站有任何难以使用的地方，或者您需要其他形式的信息，请致电 (647) 993-8132 或发邮件至 <a data-email></a>，我们会为您提供帮助并解决问题。</p>
+    </div>
+  </dialog>
+
+  <!-- Phones only: always at the bottom of the screen -->
+  <div class="phone-bar">
+    <a class="button quiet" href="tel:+16479938132" data-say="call">Call</a>
+    <button type="button" class="button" data-quote="any" data-say="getQuote">Get a quote</button>
+  </div>
+
+  <!-- QUOTE FORM: opens over the page. Runs from app/quote.js -->
+  <dialog id="quote" aria-labelledby="quote-title">
+    <button type="button" class="close" id="quote-close" data-say-label="close" aria-label="Close">×</button>
+
+    <form id="quote-form" novalidate>
+      <h2 id="quote-title" data-say="getQuote">Get a quote</h2>
+      <label for="quote-product" data-say="productLabel">Product</label>
+      <select id="quote-product" aria-describedby="quote-product-error"></select>
+      <p class="field-error" id="quote-product-error" hidden></p>
+      <p class="quote-details" id="quote-details" hidden></p>
+
+      <label for="quote-name" data-say="yourName">Your name</label>
+      <input id="quote-name" autocomplete="name" aria-describedby="quote-name-error">
+      <p class="field-error" id="quote-name-error" hidden></p>
+
+      <div class="quote-pair">
+        <div>
+          <label for="quote-phone" data-say="phone">Phone number</label>
+          <input id="quote-phone" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="14" placeholder="(xxx)-xxx-xxxx" aria-describedby="quote-phone-error">
+          <p class="field-error" id="quote-phone-error" hidden></p>
+        </div>
+        <div>
+          <label for="quote-email" data-say="email">Email</label>
+          <input id="quote-email" type="email" autocomplete="email" aria-describedby="quote-email-error">
+          <p class="field-error" id="quote-email-error" hidden></p>
         </div>
       </div>
-      <div class="footer-bottom">
-        &copy; 2025 Hercules Stainless Steel Fabrication Inc.
-      </div>
-    </footer>
 
-    <script src="src/static/language.js"></script>
-  </body>
+      <label for="quote-notes" data-say="notes">Anything else? (optional)</label>
+      <textarea id="quote-notes" rows="3"></textarea>
+
+      <p class="quote-hint"><span data-say="picturesHint">Have pictures or drawings? Email them to</span> <a data-email></a></p>
+
+      <!-- Hidden from people. Spam robots fill it in, which gives them away. -->
+      <div class="trap" aria-hidden="true"><input id="quote-trap" tabindex="-1" autocomplete="off"></div>
+
+      <p class="quote-consent">
+        <span data-say="consent">By sending this, you agree that we can contact you about your request.</span>
+        <button type="button" class="link" data-open="privacy" data-say="privacy">Privacy</button>
+      </p>
+      <button type="submit" class="button" id="quote-send" data-say="send">Send request</button>
+    </form>
+
+    <div id="quote-sent" tabindex="-1" hidden>
+      <h2 data-say="sentTitle">Request sent</h2>
+      <p id="quote-sent-text"></p>
+      <p><span data-say="picturesAfter">Pictures or drawings? Email them to</span> <a data-email></a><span data-say="picturesAfterEnd">, with your name.</span></p>
+      <button type="button" class="button" id="quote-done" data-say="done">Done</button>
+    </div>
+
+    <div id="quote-problem" tabindex="-1" hidden>
+      <h2 id="quote-problem-title"></h2>
+      <p data-say="problemText"></p>
+      <p class="quote-ways">
+        <a href="tel:+16479938132">(647) 993-8132</a>
+        <a id="quote-mail" data-email></a>
+      </p>
+      <pre id="quote-copy"></pre>
+      <button type="button" class="button quiet" id="quote-back" data-say="back">Back</button>
+    </div>
+  </dialog>
+
+  <!-- 1. Three.js, the 3D library (don't edit) -->
+  <script src="lib/three.min.js"></script>
+  <script src="lib/OrbitControls.js"></script>
+
+  <!-- 2. Must load before the templates -->
+  <script src="app/registry.js"></script>
+  <script src="app/language.js"></script>
+
+  <!-- 3. PRODUCT TEMPLATES: add one line here for each new product -->
+  <script src="templates/work-table.js"></script>
+  <script src="templates/sink.js"></script>
+  <script src="templates/shelf.js"></script>
+  <script src="templates/air-duct.js"></script>
+  <script src="templates/handrail.js"></script>
+
+  <!-- 4. The app -->
+  <script src="app/design-code.js"></script>
+  <script src="app/viewer.js"></script>
+  <script src="app/email.js"></script>
+  <script src="app/analytics.js"></script>
+  <script src="app/quote.js"></script>
+  <script src="app/app.js"></script>
+  <script src="app/pages.js"></script>
+</body>
 </html>
