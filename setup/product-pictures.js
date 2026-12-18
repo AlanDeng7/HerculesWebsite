@@ -103,49 +103,16 @@
     }
   }
 
-  // ---- Repairs and more: custom parts made to order ----
-  // A perforated panel with a 1" return (like a shop drawing's hole panel),
-  // a round tube with a welded flange, and a pair of angle brackets.
-  function customWork(shapes) {
-    // The panel runs from x = 0 to 46, which keeps the brushed finish from showing a seam.
-    const w = 46, h = 27.25, back = 1, left = 0, right = w;
-    const circle = (cx, cy, r) => Array.from({ length: 48 }, (_, i) => {
-      const angle = (i / 48) * Math.PI * 2;
-      return [cx + r * Math.cos(angle), cy + r * Math.sin(angle)];
-    });
-    const holes = [];
-    for (const cy of [h * 0.3, h * 0.7]) for (let i = 0; i < 4; i++) holes.push(circle(w * (0.125 + i * 0.25), cy, 2.5));
-    shapes.profile({ points: [[left, 0], [right, 0], [right, h], [left, h]], z: [-t, 0], holes });
-    shapes.box({ x: [left, right], y: [h - t, h], z: [-back, -t] });   // returns, bent back
-    shapes.box({ x: [left, right], y: [0, t], z: [-back, -t] });
-    shapes.box({ x: [left, left + t], y: [t, h - t], z: [-back, -t] });
-    shapes.box({ x: [right - t, right], y: [t, h - t], z: [-back, -t] });
-
-    // Tube with a flange welded on one end, lying in front on the right
-    const tubeY = 4.5, tubeZ = 13;
-    shapes.tube({ from: [27, tubeY, tubeZ], to: [47, tubeY, tubeZ], diameter: 5 });
-    shapes.tube({ from: [47, tubeY, tubeZ], to: [47.4, tubeY, tubeZ], diameter: 9 });
-
-    // Two angle brackets, lying in front on the left
-    const leg = 4, thick = 0.1875;
-    for (const [start, z] of [[3, [8, 18]], [11, [11, 21]]]) {
-      shapes.profile({
-        points: [[start, 0], [start + leg, 0], [start + leg, thick], [start + thick, thick], [start + thick, leg], [start, leg]],
-        z,
-      });
-    }
-  }
-
   // file name, how to build it, and the angle to look from
   const pictures = [
     { file: "work-table.jpg", build: fromTemplate("work-table"), view: [0.55, 0.42, 1] },
     { file: "sink.jpg", build: sink, view: [0.5, 0.75, 1] },
     { file: "shelf.jpg", build: fromTemplate("shelf"), view: [0.55, 0.3, 1] },
     { file: "air-duct.jpg", build: fromTemplate("air-duct", { elbow: true }), view: [-0.9, 0.45, 1] },
+    { file: "water-tank.jpg", build: fromTemplate("water-tank"), view: [0.75, 0.55, -1] },
     { file: "cabinet.jpg", build: cabinet, view: [0.45, 0.2, 1] },
     { file: "kitchen-hood.jpg", build: hood, view: [0.75, -0.8, 0.6] },
     { file: "handrail.jpg", build: handrail, view: [0.35, 0.35, 1] },
-    { file: "custom-work.jpg", build: customWork, view: [0.45, 0.4, 1] },
   ];
 
   const stage = document.getElementById("stage");

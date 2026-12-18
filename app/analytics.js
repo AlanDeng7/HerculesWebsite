@@ -56,9 +56,14 @@ FabShop.analytics = {
     close();
     // Stats that already started stop on the next visit.
   });
-  $("cookie-close").addEventListener("click", close); // not now: asks again next visit
-  document.querySelectorAll("[data-cookie-settings]").forEach((button) => button.addEventListener("click", ask));
+  // With no ID there's nothing to ask about, so the notice and "Cookie settings" stay hidden.
+  const asking = !!FabShop.analytics.googleId;
+  document.querySelectorAll("[data-cookie-settings]").forEach((button) => {
+    button.hidden = !asking;
+    button.addEventListener("click", ask);
+  });
 
+  if (!asking) return;
   if (choice() === "yes") start();
   else if (!choice()) ask();
 })();

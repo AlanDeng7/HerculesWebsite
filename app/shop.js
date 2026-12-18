@@ -6,6 +6,9 @@
   const inches = FabShop.formatInches;
 
   const design = FabShop.designCode.decode(location.search.slice(1));
+  // How many the customer asked for (1 if the link doesn't say), for the drawing's QTY box
+  const asked = parseInt(new URLSearchParams(location.search).get("qty"), 10);
+  const qty = asked >= 1 && asked <= 999 ? asked : 1;
   if (!design) {
     $("problem").textContent = "This link has no design in it. Open it again from the quote-requests sheet; if it still fails, the link may have been cut short when it was copied.";
     $("problem").hidden = false;
@@ -135,7 +138,7 @@
     if (FabShop.designCode.encode(template, changed) === FabShop.designCode.encode(template, values)) return true;
     values = changed;
     // The address now holds the changed design, so it can be copied or bookmarked.
-    history.replaceState(null, "", `?${FabShop.designCode.encode(template, values)}`);
+    history.replaceState(null, "", `?${FabShop.designCode.encode(template, values)}&qty=${qty}`);
     showSettings();
     show(false);
     if (sheet) remakeSheet();
@@ -171,7 +174,7 @@
 
   let sheet = null;
   function makeSheet() {
-    sheet = FabShop.drawing.make(template, values);
+    sheet = FabShop.drawing.make(template, values, { qty });
     $("sheet-frame").append(sheet);
   }
   // A changed design gets a new drawing. What was typed in the title block is kept,

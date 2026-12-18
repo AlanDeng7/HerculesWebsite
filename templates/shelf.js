@@ -18,11 +18,21 @@ FabShop.addTemplate({
     wheelHeight: 6,          // floor to bottom of post
   },
 
+  // COMMON SIZES: one tap fills in these (length x width x height), from standard
+  // commercial shelving: 18" or 24" deep, on 74" or 86" posts.
+  presets: [
+    { label: "36 × 18 × 74", values: { length: 36, width: 18, height: 74 } },
+    { label: "48 × 18 × 74", values: { length: 48, width: 18, height: 74 } },
+    { label: "60 × 18 × 74", values: { length: 60, width: 18, height: 74 } },
+    { label: "72 × 24 × 74", values: { length: 72, width: 24, height: 74 } },
+    { label: "48 × 24 × 86", values: { length: 48, width: 24, height: 86 } },
+  ],
+
   // 2. INPUT FIELDS
   fields: [
     { id: "length",  label: { en: "Length", zh: "长度" },   start: 48, min: 18, max: 96 },
     { id: "width",   label: { en: "Width", zh: "宽度" },    start: 18, min: 12, max: 36 },
-    { id: "height",  label: { en: "Height", zh: "高度" },   start: 72, min: 36, max: 96 },
+    { id: "height",  label: { en: "Height", zh: "高度" },   start: 74, min: 36, max: 96 },
     { id: "shelves", label: { en: "Shelves", zh: "层数" },  start: 4,  min: 2,  max: 6, count: true },
   ],
 

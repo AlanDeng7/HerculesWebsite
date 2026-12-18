@@ -3,6 +3,7 @@
 //   encode: { length: 60, legStyle: "round", underShelf: true, ... } -> "p=work-table&length=60&legStyle=round&underShelf=1..."
 //   decode: the code -> the product and its values, with anything odd fixed
 //   describe: the design in words, one setting per line (in English, for the shop)
+//   size: its overall length x width x height, such as 60" × 30" × 36"
 
 FabShop.designCode = (function () {
   const choicesOf = (template) => template.choices || [];
@@ -67,5 +68,13 @@ FabShop.designCode = (function () {
     return lines;
   }
 
-  return { encode, decode, describe };
+  // Overall size, from the product's dimension lines (template.measure).
+  function size(template, values) {
+    if (!template.measure) return "";
+    const { x, y, z } = template.measure(values, template.settings);
+    const inches = FabShop.formatInches;
+    return `${inches(x[1] - x[0])} × ${inches(z[1] - z[0])} × ${inches(y[1] - y[0])}`;
+  }
+
+  return { encode, decode, describe, size };
 })();

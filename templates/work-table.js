@@ -17,6 +17,16 @@ FabShop.addTemplate({
     shelfEdge: 1.5,
   },
 
+  // COMMON SIZES: one tap fills in these sizes (length x width, 36" high), from standard
+  // catalogue sizes for commercial kitchens. The customer can change them after.
+  presets: [
+    { label: "48 × 24", values: { length: 48, width: 24, height: 36 } },
+    { label: "48 × 30", values: { length: 48, width: 30, height: 36 } },
+    { label: "60 × 30", values: { length: 60, width: 30, height: 36 } },
+    { label: "72 × 30", values: { length: 72, width: 30, height: 36 } },
+    { label: "96 × 30", values: { length: 96, width: 30, height: 36 } },
+  ],
+
   // 2. INPUT FIELDS: the numbers you type in. "start" is the opening value.
   fields: [
     { id: "length", label: { en: "Length", zh: "长度" }, start: 60, min: 18, max: 160 },

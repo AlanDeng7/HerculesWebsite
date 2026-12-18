@@ -24,6 +24,15 @@ FabShop.addTemplate({
     footHeight: 1,
   },
 
+  // COMMON SIZES: one tap fills in these. Bowl length (left to right) x width (front
+  // to back), 12" deep: standard commercial compartment sinks.
+  presets: [
+    { label: { en: "1 bowl, 24 × 24", zh: "单槽 24 × 24" }, values: { bowls: 1, bowlLength: 24, bowlWidth: 24, bowlDepth: 12 } },
+    { label: { en: "2 bowls, 18 × 18", zh: "双槽 18 × 18" }, values: { bowls: 2, bowlLength: 18, bowlWidth: 18, bowlDepth: 12 } },
+    { label: { en: "3 bowls, 18 × 18", zh: "三槽 18 × 18" }, values: { bowls: 3, bowlLength: 18, bowlWidth: 18, bowlDepth: 12 } },
+    { label: { en: "3 bowls, 16 × 20", zh: "三槽 16 × 20" }, values: { bowls: 3, bowlLength: 16, bowlWidth: 20, bowlDepth: 12 } },
+  ],
+
   // 2. INPUT FIELDS. "count: true" means a whole number instead of inches.
   fields: [
     { id: "bowls",      label: { en: "Bowls", zh: "水槽数量" },       start: 2,  min: 1,  max: 3, count: true },

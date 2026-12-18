@@ -174,7 +174,8 @@ FabShop.drawing = (function () {
   }
 
   // template, values: the design. Returns the sheet as a page element.
-  function make(template, values) {
+  // extra: { qty }, the quantity from the customer's request
+  function make(template, values, extra = {}) {
     const inches = FabShop.formatInches;
     const group = new THREE.Group();
     template.build(values, template.settings, FabShop.makeShapes(group, new THREE.MeshBasicMaterial(), null));
@@ -308,7 +309,7 @@ FabShop.drawing = (function () {
     titleInput.setAttribute("aria-label", "Drawing title");
     const grid = html("div", "cells");
     grid.append(
-      field("CLIENT:", ""), field("MATERIAL:", "SS 304"), field("QTY:", "1"),
+      field("CLIENT:", ""), field("MATERIAL:", "SS 304"), field("QTY:", String(extra.qty || 1)),
       field("DATE:", date), field("REV:", "A - FOR CLIENT APPROVAL"), field("SHEET:", "1 OF 1"),
     );
     details.append(titleInput, grid);

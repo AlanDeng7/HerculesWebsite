@@ -70,7 +70,7 @@ FabShop.createViewer = function (container, embedded = false) {
   if (embedded) {
     controls.enableZoom = false;
     controls.enablePan = false;
-    controls.maxPolarAngle = Math.PI / 2;
+    controls.maxPolarAngle = Math.PI / 2; // stay above the floor (the Bottom button lifts this)
     // On touch screens, swipe sideways to turn and up or down to scroll.
     renderer.domElement.style.touchAction = "pan-y";
   }
@@ -193,7 +193,7 @@ FabShop.createViewer = function (container, embedded = false) {
     // high up they move to its top, and seen from the side they drop just below it.
     const toCamera = camera.position.clone().sub(controls.target).normalize();
     const level = toCamera.y > 0.8 ? y[1] : y[0];
-    const low = toCamera.y < 0.2;
+    const low = toCamera.y < 0.2 && toCamera.y > -0.8; // from below, they stay on the bottom edges
     dimension("length", toCamera.x, [[x[0], level, nearZ], [x[1], level, nearZ]], low ? [0, -gap, 0] : [0, 0, outZ]);
     dimension("width", toCamera.z, [[nearX, level, z[0]], [nearX, level, z[1]]], low ? [0, -gap, 0] : [outX, 0, 0]);
 
@@ -249,17 +249,28 @@ FabShop.createViewer = function (container, embedded = false) {
     draw();
   }
 
-  const resetView = () => aimFrom(view, naturalLens);
+  // On the front page the camera stays above the floor, except in the bottom view.
+  const floorLimit = controls.maxPolarAngle;
+  const allowBelow = (yes) => (controls.maxPolarAngle = yes ? Math.PI : floorLimit);
+
+  const resetView = () => {
+    allowBelow(false);
+    aimFrom(view, naturalLens);
+  };
 
   // Straight-on views, named for the side you're looking at when you stand in front.
   const sides = {
     top: [0, 1, 0.0001], // a hair forward, so the front edge is at the bottom
+    bottom: [0, -1, 0.0001], // from underneath, with the front edge at the top
     front: [0, 0, 1],
     back: [0, 0, -1],
     left: [-1, 0, 0],
     right: [1, 0, 0],
   };
-  const lookFrom = (side) => aimFrom(sides[side], flatLens);
+  const lookFrom = (side) => {
+    allowBelow(side === "bottom");
+    aimFrom(sides[side], flatLens);
+  };
 
   function resize() {
     const width = container.clientWidth;
@@ -330,8 +341,14 @@ FabShop.createViewer = function (container, embedded = false) {
 // The 3D view and the shop drawings (app/drawing.js) both use it, so they always match.
 
 FabShop.makeShapes = function (group, surface, edges, shadows = false) {
-  function add(geometry) {
-    const mesh = new THREE.Mesh(geometry, surface);
+  // Open tubes show their inside, so they need a finish on both faces. Made once and kept.
+  function bothSides() {
+    if (!surface.userData.bothSides) surface.userData.bothSides = Object.assign(surface.clone(), { side: THREE.DoubleSide });
+    return surface.userData.bothSides;
+  }
+
+  function add(geometry, material = surface) {
+    const mesh = new THREE.Mesh(geometry, material);
     mesh.castShadow = mesh.receiveShadow = shadows;
     group.add(mesh);
     if (edges) mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geometry, 30), edges));
@@ -346,12 +363,13 @@ FabShop.makeShapes = function (group, surface, edges, shadows = false) {
     },
 
     // A round tube between two points, at any angle:
-    // tube({ from: [x, y, z], to: [x, y, z], diameter })
-    tube({ from, to, diameter }) {
+    // tube({ from: [x, y, z], to: [x, y, z], diameter, open })   open: true = hollow, ends open
+    tube({ from, to, diameter, open = false }) {
       const start = new THREE.Vector3(...from);
       const end = new THREE.Vector3(...to);
       const direction = end.clone().sub(start);
-      const mesh = add(new THREE.CylinderGeometry(diameter / 2, diameter / 2, direction.length(), 32));
+      const geometry = new THREE.CylinderGeometry(diameter / 2, diameter / 2, direction.length(), 32, 1, open);
+      const mesh = add(geometry, open ? bothSides() : surface);
       mesh.position.copy(start).add(end).multiplyScalar(0.5);
       mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction.normalize());
     },
@@ -387,6 +405,23 @@ FabShop.makeShapes = function (group, surface, edges, shadows = false) {
       const uv = geometry.attributes.uv; // scale the brushed finish to match the other shapes
       for (let i = 0; i < uv.array.length; i++) uv.array[i] /= 48;
       add(geometry).position.z = z[0];
+    },
+
+    // A flat sheet lying level, with round holes cut through it:
+    // plate({ x: [from, to], y: [from, to], z: [from, to], holes: [[x, z, diameter], ...] })
+    plate({ x, y, z, holes = [] }) {
+      // Drawn flat in x and z, then stood up the right way: the outline's second number becomes z.
+      const outline = new THREE.Shape([[x[0], z[0]], [x[1], z[0]], [x[1], z[1]], [x[0], z[1]]].map(([a, b]) => new THREE.Vector2(a, b)));
+      holes.forEach(([centerX, centerZ, diameter]) => {
+        const hole = new THREE.Path();
+        hole.absarc(centerX, centerZ, diameter / 2, 0, Math.PI * 2, true);
+        outline.holes.push(hole);
+      });
+      const geometry = new THREE.ExtrudeGeometry(outline, { depth: y[1] - y[0], bevelEnabled: false, curveSegments: 32 });
+      geometry.rotateX(Math.PI / 2); // extruded toward -y, outline in x and z
+      const uv = geometry.attributes.uv;
+      for (let i = 0; i < uv.array.length; i++) uv.array[i] /= 48;
+      add(geometry).position.y = y[1];
     },
 
     // A flat sheet with all four edges bent down, such as a table top or shelf:

@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <!-- The website's front page. Double-click this file to open it.
-     Text marked data-say="..." is replaced from app/language.js. -->
+     Text marked data-say="..." is replaced from app/language.js.
+     The page has two parts: the home page, and the quote steps (#flow),
+     which app/flow.js shows when the web address ends in #design-... or #describe-... -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-say="siteTitle">Hercules Stainless Steel | Custom stainless steel in Scarborough</title>
-  <meta name="description" content="Custom stainless steel work tables, sinks, shelves, cabinets, kitchen hoods, handrails and air ducts, made in Scarborough, Ontario. Design your table in 3D and get a quote.">
+  <meta name="description" content="Custom stainless steel work tables, sinks, shelves, air ducts, water tanks, cabinets, kitchen hoods and handrails, made in Scarborough, Ontario. Design yours in 3D and get a written quote within 1 business day.">
   <link rel="canonical" href="https://herculesstainlesssteel.ca/">
   <!-- Google Search Console: paste the verification tag Google gives you here. -->
 
@@ -44,7 +46,7 @@
     "@id": "https://herculesstainlesssteel.ca/#business",
     "name": "Hercules Stainless Steel Fabrication Inc.",
     "alternateName": ["Hercules Stainless Steel", "鑽石不銹鋼"],
-    "description": "Custom stainless steel fabrication: work tables, sinks, shelves, cabinets, kitchen hoods, handrails, air ducts and repairs.",
+    "description": "Custom stainless steel fabrication: work tables, sinks, shelves, air ducts, steamer water tanks, cabinets, kitchen hoods and handrails.",
     "url": "https://herculesstainlesssteel.ca/",
     "logo": "https://herculesstainlesssteel.ca/assets/logo.png",
     "image": "https://herculesstainlesssteel.ca/assets/share.jpg",
@@ -70,52 +72,215 @@
   }
   </script>
 
+  <!-- The typeface, IBM Plex Sans, is kept with the site (see assets/fonts/LICENSE.txt). -->
+  <link rel="preload" href="assets/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="site.css">
 </head>
 <body>
+  <a class="skip-link" href="#main" data-say="skip">Skip to content</a>
 
+  <!-- TOP BAR: stays at the top while the page scrolls -->
   <header class="top-bar">
     <a class="brand" href="#top">
-      <img class="logo" src="assets/logo.svg" alt="">
-      <span>
+      <img class="logo" src="assets/logo.svg" alt="" width="157" height="200">
+      <span class="brand-name">
         <span data-say="company">Hercules Stainless Steel</span>
         <small data-say="tagline">Stainless Steel Products &amp; Kitchenware Manufacturing</small>
       </span>
     </a>
-    <nav class="top-links" id="top-links" aria-label="Main">
-      <a href="#design-work-table" data-say="navDesign">Design in 3D</a>
-      <a href="#products-list" data-say="navProducts">Products</a>
+    <!-- Home page -->
+    <nav class="top-links" aria-label="Main" data-say-label="mainMenu">
+      <a href="#products" data-say="navProducts">Products</a>
+      <a href="#how" data-say="navHow">How it works</a>
       <a href="#contact" data-say="contact">Contact us</a>
     </nav>
-    <button type="button" class="button top-quote" data-quote="any" data-say="getQuote">Get a quote</button>
+    <a class="button top-quote" href="#products" data-start data-say="getQuote">Get a quote</a>
+    <!-- Quote steps: where the customer is (filled in by app/flow.js) -->
+    <ol class="steps" id="steps" aria-label="Progress" data-say-label="progress" hidden></ol>
+    <!-- The quote list (app/cart.js), once something is on it: an icon with its word under it -->
+    <a class="cart-link" id="cart-link" href="#quote" hidden>
+      <span class="cart-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M9 3.5h6v3.2H9zM9 5H6.5A1.5 1.5 0 0 0 5 6.5v13A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-13A1.5 1.5 0 0 0 17.5 5H15"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg><span class="cart-count" id="cart-count" aria-hidden="true">0</span></span>
+      <span class="cart-label" data-say="cartLabel">Quote</span>
+    </a>
     <div class="languages" id="languages" role="group" aria-label="Language">
-      <button type="button" data-language="en" lang="en">English</button>
-      <button type="button" data-language="zh" lang="zh-CN">简体中文</button>
+      <!-- Shorter on phones, while a quote is being made -->
+      <button type="button" data-language="en" lang="en" aria-label="English"><span class="long">English</span><span class="short">EN</span></button>
+      <button type="button" data-language="zh" lang="zh-CN" aria-label="简体中文"><span class="long">简体中文</span><span class="short">中文</span></button>
     </div>
   </header>
 
-  <main id="top">
+  <main id="main" tabindex="-1">
 
-    <!-- DESIGNER: the 3D table -->
-    <section class="hero">
-      <div class="hero-text">
-        <h1 data-say="headline">Custom stainless steel, built to your size</h1>
-        <p data-say="intro">Set your sizes and see it in 3D.</p>
-      </div>
-      <div class="design-text">
-        <div>
-          <a href="#products-list" data-say="backToProducts">← All products</a>
-          <h1 data-say="designBuild">Design your build</h1>
+    <!-- ================= HOME PAGE ================= -->
+    <div id="home">
+      <span id="top" class="jump-point"></span>
+
+      <!-- STEP 1: choose a product -->
+      <section class="intro" id="products" aria-labelledby="headline">
+        <div class="intro-text">
+          <h1 id="headline" data-say="headline">Custom stainless steel, built to your size</h1>
+          <p class="lead" data-say="intro">Design it in 3D and send it to us. We reply with a written quote within 1 business day. No shop visit needed.</p>
         </div>
-        <div id="products" data-ready-only></div>
-      </div>
+        <!-- Our shop, behind the top of this section. Cropped and retouched from a photo of the storefront;
+             site.css fades its edges into the page. -->
+        <picture class="intro-photo">
+          <source type="image/webp" srcset="assets/shop-700.webp 700w, assets/shop-1100.webp 1100w, assets/shop-1600.webp 1600w" sizes="(max-width: 1179px) 100vw, 700px">
+          <img src="assets/shop-1100.jpg" alt="The front of our shop, with the Hercules sign over the door" data-say-alt="shopAlt" width="1100" height="1120" fetchpriority="high">
+        </picture>
+        <!-- Our hours and address (on phones, these are in Contact us further down) -->
+        <aside class="visit" aria-labelledby="visit-title">
+          <h2 id="visit-title" data-say="visitTitle">Come visit our shop</h2>
+          <p class="visit-hours" data-say="visitHours">Monday to Friday, 9 am – 5 pm</p>
+          <p>60 Nugget Ave, Unit 1<br>Scarborough, ON M1S 3A9</p>
+          <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=60+Nugget+Ave+Unit+1+Scarborough+ON+M1S+3A9" target="_blank" rel="noopener"><span data-say="directions">Get directions</span> →</a>
+        </aside>
 
-      <div class="stage">
+        <div class="chooser">
+          <p class="eyebrow" data-say="stepOneOfFour">Step 1 of 4</p>
+          <label class="chooser-label" for="product-search" data-say="whatNeed">What do you need?</label>
+          <div class="search">
+            <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input id="product-search" type="search" autocomplete="off" spellcheck="false" enterkeyhint="go"
+              placeholder="Try “work table” or “sink”" data-say-placeholder="searchPlaceholder" aria-describedby="search-status">
+          </div>
+          <p class="search-status" id="search-status" role="status"></p>
+
+          <!-- Shown once the visitor has looked at a product (app/recent.js) -->
+          <div class="recent" id="recent" hidden>
+            <div class="recent-head">
+              <h2 id="recent-title" data-say="recentTitle">Recently viewed</h2>
+              <button type="button" class="text-button" id="recent-clear" data-say="recentClear">Clear</button>
+            </div>
+            <ul class="recent-list" id="recent-list" aria-labelledby="recent-title"></ul>
+          </div>
+
+          <!-- Every product. The search (app/search.js) hides the ones that don't match. -->
+          <ul class="tiles" id="tiles">
+            <li data-product="tables"><a class="tile" href="#design-work-table">
+              <img src="assets/products/work-table.jpg" alt="" data-say-alt="tablesAlt" width="748" height="600" decoding="async">
+              <span class="tile-name" data-say="tables">Work tables</span>
+              <span class="tile-text" data-say="tablesText">Heavy-duty prep tables, built for busy kitchens.</span>
+              <span class="tile-tag" data-say="tag3d">Design in 3D</span>
+            </a></li>
+            <li data-product="sinks"><a class="tile" href="#design-sink">
+              <img src="assets/products/sink.jpg" alt="" data-say-alt="sinksAlt" width="748" height="600" decoding="async">
+              <span class="tile-name" data-say="sinks">Kitchen sinks</span>
+              <span class="tile-text" data-say="sinksText">Custom single and double sinks for commercial kitchens.</span>
+              <span class="tile-tag" data-say="tag3d">Design in 3D</span>
+            </a></li>
+            <li data-product="shelves"><a class="tile" href="#design-shelf">
+              <img src="assets/products/shelf.jpg" alt="" data-say-alt="shelvesAlt" width="748" height="600" decoding="async">
+              <span class="tile-name" data-say="shelves">Shelves</span>
+              <span class="tile-text" data-say="shelvesText">Strong, space-saving storage, made to fit your space.</span>
+              <span class="tile-tag" data-say="tag3d">Design in 3D</span>
+            </a></li>
+            <li data-product="ducts"><a class="tile" href="#design-air-duct">
+              <img src="assets/products/air-duct.jpg" alt="" data-say-alt="ductsAlt" width="748" height="600" loading="lazy" decoding="async">
+              <span class="tile-name" data-say="ducts">Air ducts</span>
+              <span class="tile-text" data-say="ductsText">Custom HVAC ductwork.</span>
+              <span class="tile-tag" data-say="tag3d">Design in 3D</span>
+            </a></li>
+            <li data-product="tanks"><a class="tile" href="#design-water-tank">
+              <img src="assets/products/water-tank.jpg" alt="" data-say-alt="tanksAlt" width="748" height="600" loading="lazy" decoding="async">
+              <span class="tile-name" data-say="tanks">Water tanks</span>
+              <span class="tile-text" data-say="tanksText">Steamer water tanks in standard sizes.</span>
+              <span class="tile-tag" data-say="tag3d">Design in 3D</span>
+            </a></li>
+            <li data-product="cabinets"><a class="tile" href="#describe-cabinets">
+              <img src="assets/products/cabinet.jpg" alt="" data-say-alt="cabinetsAlt" width="748" height="600" loading="lazy" decoding="async">
+              <span class="tile-name" data-say="cabinets">Cabinets</span>
+              <span class="tile-text" data-say="cabinetsText">Closed storage that keeps out dust and moisture.</span>
+              <span class="tile-tag" data-say="tagDescribe">Describe it</span>
+            </a></li>
+            <li data-product="hoods"><a class="tile" href="#describe-hoods">
+              <img src="assets/products/kitchen-hood.jpg" alt="" data-say-alt="hoodsAlt" width="748" height="600" loading="lazy" decoding="async">
+              <span class="tile-name" data-say="hoods">Kitchen hoods</span>
+              <span class="tile-text" data-say="hoodsText">Ventilation for smoke, heat and airflow.</span>
+              <span class="tile-tag" data-say="tagDescribe">Describe it</span>
+            </a></li>
+            <li data-product="handrails"><a class="tile" href="#describe-handrails">
+              <img src="assets/products/handrail.jpg" alt="" data-say-alt="handrailsAlt" width="748" height="600" loading="lazy" decoding="async">
+              <span class="tile-name" data-say="handrails">Handrails</span>
+              <span class="tile-text" data-say="handrailsText">Sturdy safety railings with a clean look.</span>
+              <span class="tile-tag" data-say="tagDescribe">Describe it</span>
+            </a></li>
+          </ul>
+
+          <!-- When the search finds nothing -->
+          <div class="search-empty" id="search-empty" hidden>
+            <p class="search-empty-title" id="search-empty-title"></p>
+            <p data-say="searchTip">Try a simpler word, like table, sink or shelf. Or describe what you need, and we'll quote it.</p>
+            <a class="text-link" href="#describe-other" id="search-describe" data-say="describeWhat">Describe what you need →</a>
+          </div>
+
+          <p class="something-else" id="something-else">
+            <span data-say="somethingElse">Need something else?</span>
+            <a class="text-link" href="#describe-other" data-say="somethingElseLink">Describe it, and we'll quote it →</a>
+          </p>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section class="how" id="how" aria-labelledby="how-title">
+        <h2 id="how-title" data-say="howTitle">How it works</h2>
+        <ol class="how-steps">
+          <li><h3 data-say="how1Title">Design it</h3><p data-say="how1Text">Choose a product and set your sizes. You see it in 3D as you go.</p></li>
+          <li><h3 data-say="how2Title">Send it</h3><p data-say="how2Text">Add everything you need to one quote, with photos if you have them. No payment.</p></li>
+          <li><h3 data-say="how3Title">Get your quote</h3><p data-say="how3Text">Within 1 business day: the price, 13% HST and the total. Valid for 7 days.</p></li>
+          <li><h3 data-say="how4Title">We build it</h3><p data-say="how4Text">You approve and sign the drawing, and we make it in our Scarborough shop.</p></li>
+        </ol>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="contact-text">
+          <h2 id="contact-title" data-say="contact">Contact us</h2>
+          <dl>
+            <div><dt data-say="phone">Phone number</dt><dd><a href="tel:+16479938132">(647) 993-8132</a></dd></div>
+            <div><dt data-say="email">Email</dt><dd><a data-email></a></dd></div>
+            <div><dt data-say="shop">Shop</dt><dd>60 Nugget Ave, Unit 1, Scarborough, ON M1S 3A9<br>
+              <a class="soft-link" href="https://www.google.com/maps/search/?api=1&amp;query=60+Nugget+Ave+Unit+1+Scarborough+ON+M1S+3A9" target="_blank" rel="noopener" data-say="directions">Get directions</a></dd></div>
+            <div><dt data-say="hours">Hours</dt><dd data-say="hoursText">Mon–Fri, 9 am – 5 pm</dd></div>
+          </dl>
+        </div>
+        <iframe title="Map to Hercules Stainless Steel, 60 Nugget Ave, Scarborough" data-say-title="mapTitle" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2880.040039726795!2d-79.26276501201696!3d43.792782196568716!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89d4d1c9876dc5bb%3A0x8ecd57e15f0fc2fa!2sHercules%20Stainless%20steel%20fabrication%20Inc.!5e0!3m2!1sen!2sca!4v1778253243283!5m2!1sen!2sca"></iframe>
+      </section>
+
+      <!-- FOOTER: kept short. How to reach us is in the Contact section above. -->
+      <footer class="footer">
+        <p class="footer-brand"><img src="assets/logo.svg" alt="" width="157" height="200"><span>© 2026 Hercules Stainless Steel Fabrication Inc.</span></p>
+        <div class="footer-links">
+          <button type="button" data-open="privacy" data-say="privacy">Privacy</button>
+          <button type="button" data-open="terms" data-say="terms">Terms of use</button>
+          <button type="button" data-open="accessibility" data-say="accessibility">Accessibility</button>
+          <button type="button" data-cookie-settings data-say="cookieSettings">Cookie settings</button>
+          <a href="#top" data-say="backToTop">Back to top ↑</a>
+        </div>
+      </footer>
+    </div>
+
+    <!-- ================= QUOTE STEPS (app/flow.js) ================= -->
+    <div class="flow" id="flow" hidden>
+
+      <!-- The design in 3D. Kept in view through every step on wide screens. -->
+      <div class="stage" id="stage">
         <div id="viewer" data-embedded></div>
+        <!-- Products without a 3D designer show their picture instead -->
+        <figure class="stage-picture" id="stage-picture" hidden>
+          <img id="stage-picture-img" src="" alt="">
+          <!-- For "something else", which has no picture: our logo -->
+          <svg class="stage-logo" id="stage-logo" viewBox="23 15 111 168" aria-hidden="true" focusable="false">
+            <g fill="none" stroke="currentColor" stroke-width="4.4" stroke-linejoin="round">
+              <rect x="25.47" y="17.45" width="8.55" height="161.75"/>
+              <rect x="121.09" y="17.45" width="8.82" height="161.75"/>
+            </g>
+            <path fill="currentColor" d="M42.07 15.25H113.15V103.46L77.61 80.5L42.07 103.46ZM42.07 108.94L77.61 85.98L113.15 108.94V114.39L77.61 91.43L42.07 114.39ZM42.07 119.87L77.61 96.91L113.15 119.87V181.4H42.07Z"/>
+          </svg>
+          <figcaption data-say="pictureNote">Example only. Yours is made to what you describe.</figcaption>
+        </figure>
         <p id="message" role="alert" hidden></p>
-        <div class="stage-bar">
-          <span data-say="dragHelp">Drag to turn</span>
-        </div>
+        <p class="stage-hint" data-say="dragHelp">Drag to turn</p>
         <!-- Our name on the model, so screenshots of a design carry it -->
         <div class="stage-mark" aria-hidden="true">
           <svg viewBox="23 15 111 168" focusable="false">
@@ -132,8 +297,11 @@
         </div>
         <div class="view-buttons">
           <button type="button" id="reset-view" data-say="resetView">Reset view</button>
-          <div class="view-list">
+          <!-- On phones the views fold into this one button -->
+          <button type="button" class="views-toggle" id="views-toggle" aria-expanded="false" aria-controls="view-list" data-say="views">Views</button>
+          <div class="view-list" id="view-list" role="group" aria-label="Look from" data-say-label="lookFrom">
             <button type="button" data-view="top" data-say="topView">Top</button>
+            <button type="button" data-view="bottom" data-say="bottomView">Bottom</button>
             <button type="button" data-view="front" data-say="frontView">Front</button>
             <button type="button" data-view="left" data-say="leftView">Left</button>
             <button type="button" data-view="right" data-say="rightView">Right</button>
@@ -142,202 +310,304 @@
         </div>
       </div>
 
-      <form id="form" class="designer">
-        <div class="designer-top">
-          <h2 id="product-name"></h2>
-          <div id="dimension-switch"></div>
-        </div>
-        <div id="fields" data-sliders></div>
-        <div id="choices"></div>
-        <div id="options-section"><div id="options"></div></div>
-        <!-- Front page only: more settings are on the "Design in 3D" page -->
-        <p class="more-options">
-          <span data-say="moreOptions">Want three-tier shelves, a taller backsplash or other options?</span>
-          <a href="#all-options" data-say="seeAllOptions">See all options ↓</a>
-        </p>
-        <p class="preview-note" data-say="previewNote">The 3D preview is for reference. Final sizes are confirmed with your quote.</p>
-        <button type="button" class="button" data-quote="design" data-say="quoteDesign">Get a quote for this design</button>
-        <p class="something-else">
-          <span data-say="somethingElse">Need something else?</span>
-          <button type="button" class="link" data-quote="" data-say="askUs">Ask us for a quote</button>
-        </p>
-      </form>
-    </section>
+      <div class="panel">
 
-    <!-- PRODUCTS -->
-    <section class="products" id="products-list">
-      <!-- "See all options" scrolls here: the same place as "Products" in the top bar -->
-      <span id="all-options" class="jump-point"></span>
-      <h2 data-say="whatWeMake">What we make</h2>
-      <div class="cards">
-        <!-- First row: products with a 3D designer -->
-        <article class="card" id="work-tables">
-          <img src="assets/products/work-table.jpg" alt="" data-say-alt="tablesAlt" loading="lazy" decoding="async">
-          <h3 id="card-tables" data-say="tables">Work tables</h3>
-          <p data-say="tablesText"></p>
-          <a class="button quiet" aria-describedby="card-tables" href="#design-work-table" data-say="designYours">Design yours in 3D</a>
-        </article>
-        <article class="card">
-          <img src="assets/products/sink.jpg" alt="" data-say-alt="sinksAlt" loading="lazy" decoding="async">
-          <h3 id="card-sinks" data-say="sinks">Kitchen sinks</h3>
-          <p data-say="sinksText"></p>
-          <a class="button quiet" aria-describedby="card-sinks" href="#design-sink" data-say="designYours">Design yours in 3D</a>
-        </article>
-        <article class="card">
-          <img src="assets/products/shelf.jpg" alt="" data-say-alt="shelvesAlt" loading="lazy" decoding="async">
-          <h3 id="card-shelves" data-say="shelves">Shelves</h3>
-          <p data-say="shelvesText"></p>
-          <a class="button quiet" aria-describedby="card-shelves" href="#design-shelf" data-say="designYours">Design yours in 3D</a>
-        </article>
-        <article class="card">
-          <img src="assets/products/air-duct.jpg" alt="" data-say-alt="ductsAlt" loading="lazy" decoding="async">
-          <h3 id="card-ducts" data-say="ducts">Air ducts</h3>
-          <p data-say="ductsText"></p>
-          <a class="button quiet" aria-describedby="card-ducts" href="#design-air-duct" data-say="designYours">Design yours in 3D</a>
-        </article>
+        <!-- STEP 2: design in 3D (app/app.js fills in the settings) -->
+        <section class="step" id="step-design" aria-labelledby="product-name" hidden>
+          <div class="step-head">
+            <!-- The product's name: opens a list of the other products, to switch (app/flow.js) -->
+            <div class="product-switch">
+              <span class="switch-label" data-say="stepProduct">Product</span>
+              <h1 id="product-name" tabindex="-1">
+                <button type="button" id="product-switch" aria-expanded="false" aria-controls="product-menu">
+                  <span id="product-name-text"></span><span class="visually-hidden" data-say="changeProduct">, change product</span>
+                  <svg class="chevron" viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </h1>
+              <ul class="product-menu" id="product-menu" aria-label="Products you can design" data-say-label="productMenu" hidden></ul>
+            </div>
+            <div id="dimension-switch"></div>
+          </div>
+          <p class="lead" data-say="designLead">Set your sizes. The 3D model changes as you go.</p>
+          <!-- A product already on the quote: changes go straight onto it -->
+          <p class="editing-note" id="design-editing" data-say="editingNote" hidden>This product is on your quote. Changes are saved as you go.</p>
+          <form id="form" class="designer" novalidate>
+            <div id="presets"></div>
+            <div id="fields"></div>
+            <div id="choices"></div>
+            <div id="options-section">
+              <h2 class="group-title" data-say="optionsTitle">Options</h2>
+              <div id="options"></div>
+            </div>
+          </form>
+          <p class="preview-note" data-say="previewNote">The 3D preview is for reference. Final sizes are confirmed with your quote.</p>
+          <!-- Kept apart from the main buttons, and it can be undone -->
+          <div class="start-over">
+            <button type="button" class="text-button" id="start-over" data-say="startOver">Start over</button>
+            <p class="start-over-status" id="start-over-status" role="status">
+              <span id="start-over-text"></span>
+              <button type="button" class="text-button" id="start-over-undo" data-say="undo" hidden>Undo</button>
+            </p>
+          </div>
+        </section>
 
-        <!-- Second row: quote only -->
-        <article class="card">
-          <img src="assets/products/cabinet.jpg" alt="" data-say-alt="cabinetsAlt" loading="lazy" decoding="async">
-          <h3 id="card-cabinets" data-say="cabinets">Cabinets</h3>
-          <p data-say="cabinetsText"></p>
-          <button type="button" class="button quiet" aria-describedby="card-cabinets" data-quote="cabinets" data-say="getQuote">Get a quote</button>
-        </article>
-        <article class="card">
-          <img src="assets/products/kitchen-hood.jpg" alt="" data-say-alt="hoodsAlt" loading="lazy" decoding="async">
-          <h3 id="card-hoods" data-say="hoods">Kitchen hoods</h3>
-          <p data-say="hoodsText"></p>
-          <button type="button" class="button quiet" aria-describedby="card-hoods" data-quote="hoods" data-say="getQuote">Get a quote</button>
-        </article>
-        <article class="card">
-          <img src="assets/products/handrail.jpg" alt="" data-say-alt="handrailsAlt" loading="lazy" decoding="async">
-          <h3 id="card-handrails" data-say="handrails">Handrails</h3>
-          <p data-say="handrailsText"></p>
-          <button type="button" class="button quiet" aria-describedby="card-handrails" data-quote="handrails" data-say="getQuote">Get a quote</button>
-        </article>
-        <article class="card">
-          <img src="assets/products/custom-work.jpg" alt="" data-say-alt="repairsAlt" loading="lazy" decoding="async">
-          <h3 id="card-repairs" data-say="repairs">Repairs and more</h3>
-          <p data-say="repairsText"></p>
-          <button type="button" class="button quiet" aria-describedby="card-repairs" data-quote="repairs" data-say="getQuote">Get a quote</button>
-        </article>
+        <!-- STEP 2, for products without a 3D designer: describe it -->
+        <section class="step" id="step-describe" aria-labelledby="describe-title" hidden>
+          <div class="step-head">
+            <h1 id="describe-title" tabindex="-1"></h1>
+          </div>
+          <p class="lead" data-say="describeLead">Tell us what you need. Sizes and photos help us quote faster.</p>
+          <p class="editing-note" id="describe-editing" data-say="editingNote" hidden>This product is on your quote. Changes are saved as you go.</p>
+          <div class="field-block">
+            <label for="describe-text" data-say="describeLabel">What do you need?</label>
+            <textarea id="describe-text" rows="5" aria-describedby="describe-text-error"></textarea>
+            <p class="field-error" id="describe-text-error" hidden></p>
+          </div>
+          <fieldset class="rough-size">
+            <legend data-say="roughSize">Rough size, if you know it (optional)</legend>
+            <div class="size-row">
+              <div>
+                <label for="rough-length" data-say="length">Length</label>
+                <span class="unit-box"><input id="rough-length" inputmode="decimal" autocomplete="off" aria-describedby="rough-length-error"><span data-say="inches">in</span></span>
+              </div>
+              <div>
+                <label for="rough-width" data-say="width">Width</label>
+                <span class="unit-box"><input id="rough-width" inputmode="decimal" autocomplete="off" aria-describedby="rough-width-error"><span data-say="inches">in</span></span>
+              </div>
+              <div>
+                <label for="rough-height" data-say="height">Height</label>
+                <span class="unit-box"><input id="rough-height" inputmode="decimal" autocomplete="off" aria-describedby="rough-height-error"><span data-say="inches">in</span></span>
+              </div>
+            </div>
+            <p class="field-error" id="rough-length-error" hidden></p>
+            <p class="field-error" id="rough-width-error" hidden></p>
+            <p class="field-error" id="rough-height-error" hidden></p>
+          </fieldset>
+          <p class="hint" data-say="photosNext">You can add photos on the next step.</p>
+        </section>
+
+        <!-- STEP 3: the quote list with a quantity for each product, then pickup or
+             delivery, photos and notes (app/quote.js) -->
+        <section class="step" id="step-details" aria-labelledby="details-title" hidden>
+          <div class="step-head">
+            <h1 id="details-title" tabindex="-1" data-say="detailsTitle">Your quote</h1>
+          </div>
+          <p class="cart-status" role="status"><span id="cart-status-text"></span> <button type="button" class="text-button" id="cart-undo" data-say="undo" hidden>Undo</button></p>
+          <ul class="cart-list" id="cart-list" aria-labelledby="details-title"></ul>
+          <!-- When nothing is on it yet -->
+          <div class="cart-empty" id="cart-empty" hidden>
+            <p class="cart-empty-title" data-say="cartEmptyTitle">Your quote is empty</p>
+            <p data-say="cartEmptyText">Choose a product to design in 3D, or describe what you need. Then add it here.</p>
+          </div>
+          <a class="button quiet small" id="cart-add-more" href="#products">+ Add another product</a>
+
+          <fieldset class="get-it">
+            <legend data-say="getItTitle">Pickup or delivery</legend>
+            <label class="option-card">
+              <input type="radio" name="get-it" value="pickup" checked>
+              <span><strong data-say="pickup">Pickup</strong><span data-say="pickupText">Free. From our shop at 60 Nugget Ave, Scarborough.</span></span>
+            </label>
+            <!-- Delivery isn't offered yet. To offer it, take out "disabled" below and change
+                 "deliveryOff" to "deliveryText"; the address boxes then work as they are. -->
+            <label class="option-card">
+              <input type="radio" name="get-it" value="delivery" disabled>
+              <span><strong data-say="delivery">Delivery</strong><span data-say="deliveryOff">Not available yet. For now, please pick up from our shop.</span></span>
+            </label>
+          </fieldset>
+
+          <!-- Delivery address. Typing the street suggests addresses; picking one fills in the rest. -->
+          <div class="address" id="address" hidden>
+            <div class="field-block">
+              <label for="quote-street" data-say="street">Street address</label>
+              <div class="suggest">
+                <input id="quote-street" autocomplete="address-line1" role="combobox" aria-autocomplete="list" aria-expanded="false"
+                  aria-controls="street-list" aria-describedby="quote-street-hint quote-street-error">
+                <div class="suggest-box" id="street-box" hidden>
+                  <ul class="suggest-list" id="street-list" role="listbox" aria-label="Addresses" data-say-label="addresses"></ul>
+                  <p class="suggest-credit" data-say="addressCredit">Address search: Photon, © OpenStreetMap contributors</p>
+                </div>
+              </div>
+              <p class="hint" id="quote-street-hint" data-say="streetHint">Start typing, then pick your address. The rest fills in.</p>
+              <p class="field-error" id="quote-street-error" hidden></p>
+              <p class="visually-hidden" id="address-status" role="status"></p>
+            </div>
+            <div class="field-block">
+              <label for="quote-unit" data-say="unit">Unit or suite (optional)</label>
+              <input id="quote-unit" autocomplete="address-line2">
+            </div>
+            <div class="pair">
+              <div class="field-block">
+                <label for="quote-city" data-say="city">City</label>
+                <input id="quote-city" autocomplete="address-level2" aria-describedby="quote-city-error">
+                <p class="field-error" id="quote-city-error" hidden></p>
+              </div>
+              <div class="field-block">
+                <label for="quote-province" data-say="province">Province</label>
+                <input id="quote-province" autocomplete="address-level1" value="ON" aria-describedby="quote-province-error">
+                <p class="field-error" id="quote-province-error" hidden></p>
+              </div>
+            </div>
+            <div class="pair">
+              <div class="field-block">
+                <label for="quote-postal" data-say="postal">Postal code</label>
+                <input id="quote-postal" autocomplete="postal-code" autocapitalize="characters" maxlength="10" aria-describedby="quote-postal-error">
+                <p class="field-error" id="quote-postal-error" hidden></p>
+              </div>
+              <div class="field-block">
+                <label for="quote-country" data-say="country">Country</label>
+                <input id="quote-country" autocomplete="country-name" value="Canada" aria-describedby="quote-country-error">
+                <p class="field-error" id="quote-country-error" hidden></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photos: made smaller in the browser, then sent with the request -->
+          <div class="field-block">
+            <p class="label" id="quote-photos-label" data-say="photosLabel">Photos or drawings (optional)</p>
+            <input id="quote-photos" type="file" accept="image/*" multiple hidden>
+            <p class="empty-note" id="quote-photos-empty" data-say="photosEmpty">No photos yet. A photo of the space, or a sketch with sizes, helps us quote faster.</p>
+            <ul class="photo-list" id="quote-photo-list" aria-labelledby="quote-photos-label"></ul>
+            <button type="button" class="button quiet small" id="quote-photo-add" aria-describedby="quote-photos-label quote-photos-hint" data-say="addPhotos">+ Add photos</button>
+            <p class="field-error" id="quote-photos-error" role="status" hidden></p>
+            <p class="hint" id="quote-photos-hint"><span data-say="photosHint">Up to 5 photos. For PDFs and other files, email</span> <a data-email></a></p>
+          </div>
+
+          <div class="field-block">
+            <label for="quote-notes" data-say="notes">Anything else? (optional)</label>
+            <textarea id="quote-notes" rows="3" data-say-placeholder="notesPlaceholder"></textarea>
+          </div>
+
+          <div class="summary" id="summary-details"></div>
+        </section>
+
+        <!-- STEP 4: who to send the quote to -->
+        <section class="step" id="step-send" aria-labelledby="send-title" hidden>
+          <div class="step-head">
+            <h1 id="send-title" tabindex="-1" data-say="sendTitle">Where should we send your quote?</h1>
+          </div>
+          <p class="lead" data-say="sendLead">A phone number or an email is enough.</p>
+
+          <!-- Shown if the request couldn't be sent: other ways to reach us -->
+          <div class="problem" id="quote-problem" tabindex="-1" hidden>
+            <h2 id="quote-problem-title"></h2>
+            <p data-say="problemText">Please call us, or email us the details below.</p>
+            <p class="quote-ways">
+              <a href="tel:+16479938132">(647) 993-8132</a>
+              <a id="quote-mail" data-email></a>
+            </p>
+            <pre id="quote-copy"></pre>
+          </div>
+
+          <form id="quote-form" novalidate>
+            <div class="field-block">
+              <label for="quote-name" data-say="yourName">Your name</label>
+              <input id="quote-name" autocomplete="name" aria-describedby="quote-name-error">
+              <p class="field-error" id="quote-name-error" hidden></p>
+            </div>
+            <div class="field-block">
+              <label for="quote-phone" data-say="phone">Phone number</label>
+              <input id="quote-phone" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="14" placeholder="(xxx)-xxx-xxxx" aria-describedby="quote-phone-error">
+              <p class="field-error" id="quote-phone-error" hidden></p>
+            </div>
+            <div class="field-block">
+              <label for="quote-email" data-say="email">Email</label>
+              <input id="quote-email" type="email" autocomplete="email" aria-describedby="quote-email-error">
+              <p class="field-error" id="quote-email-error" hidden></p>
+            </div>
+            <!-- Hidden from people. Spam robots fill it in, which gives them away. -->
+            <div class="trap" aria-hidden="true"><input id="quote-trap" tabindex="-1" autocomplete="off"></div>
+            <!-- Enter in a box sends, like any form -->
+            <button type="submit" hidden></button>
+          </form>
+
+          <div class="summary" id="summary-send"></div>
+
+          <p class="consent">
+            <span data-say="consent">By sending this, you agree that we can contact you about your request.</span>
+            <button type="button" class="text-button" data-open="privacy" data-say="privacy">Privacy</button>
+          </p>
+        </section>
+
+        <!-- After sending -->
+        <section class="step sent" id="step-sent" aria-labelledby="sent-title" hidden>
+          <p class="sent-mark" aria-hidden="true">✓</p>
+          <h1 id="sent-title" tabindex="-1" data-say="sentTitle">Request sent</h1>
+          <p class="lead" id="sent-text"></p>
+          <h2 data-say="nextTitle">What happens next</h2>
+          <ol class="next-steps">
+            <li data-say="next1">We check your request. If anything isn't clear, we'll call or email you.</li>
+            <li data-say="next2">You get a written quote with the price, 13% HST and the total. It's valid for 7 days.</li>
+            <li data-say="next3">When you approve and sign the drawing and pay the deposit, we start building.</li>
+          </ol>
+          <p class="hint"><span data-say="picturesAfter">More pictures or drawings? Email them to</span> <a data-email></a><span data-say="picturesAfterEnd">, with your name.</span></p>
+        </section>
       </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="contact" id="contact">
-      <div class="contact-text">
-        <h2 data-say="contact">Contact us</h2>
-        <dl>
-          <div><dt data-say="phone">Phone number</dt><dd><a href="tel:+16479938132">(647) 993-8132</a></dd></div>
-          <div><dt data-say="email">Email</dt><dd><a data-email></a></dd></div>
-          <div><dt data-say="shop">Shop</dt><dd>60 Nugget Ave, Unit 1, Scarborough, ON M1S 3A9</dd></div>
-        </dl>
-        <button type="button" class="button light" data-quote="" data-say="getQuote">Get a quote</button>
-      </div>
-      <iframe title="Map to Hercules Stainless Steel, 60 Nugget Ave, Scarborough" data-say-title="mapTitle" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2880.040039726795!2d-79.26276501201696!3d43.792782196568716!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89d4d1c9876dc5bb%3A0x8ecd57e15f0fc2fa!2sHercules%20Stainless%20steel%20fabrication%20Inc.!5e0!3m2!1sen!2sca!4v1778253243283!5m2!1sen!2sca"></iframe>
-    </section>
+    </div>
   </main>
 
-  <!-- FOOTER: who we are, quick links, how to reach us. Placeholder wording is marked below. -->
-  <footer class="footer">
-    <div class="footer-columns">
-      <div class="footer-about">
-        <a class="footer-brand" href="#top">
-          <img src="assets/logo.svg" alt="">
-          <span data-say="company">Hercules Stainless Steel</span>
-        </a>
-        <!-- Placeholder: change to your own words -->
-        <p data-say="footAbout">Custom stainless steel fabrication in Scarborough, Ontario, for restaurants, kitchens and businesses across the Greater Toronto Area.</p>
-        <button type="button" class="button light" data-quote="any" data-say="getQuote">Get a quote</button>
-      </div>
-
-      <nav aria-labelledby="foot-design">
-        <h2 id="foot-design" data-say="navDesign">Design in 3D</h2>
-        <ul>
-          <li><a href="#design-work-table" data-say="tables">Work tables</a></li>
-          <li><a href="#design-sink" data-say="sinks">Kitchen sinks</a></li>
-          <li><a href="#design-shelf" data-say="shelves">Shelves</a></li>
-          <li><a href="#design-air-duct" data-say="ducts">Air ducts</a></li>
-        </ul>
-      </nav>
-
-      <nav aria-labelledby="foot-more">
-        <h2 id="foot-more" data-say="footMore">More products</h2>
-        <ul>
-          <li><button type="button" data-quote="cabinets" data-say="cabinets">Cabinets</button></li>
-          <li><button type="button" data-quote="hoods" data-say="hoods">Kitchen hoods</button></li>
-          <li><button type="button" data-quote="handrails" data-say="handrails">Handrails</button></li>
-          <li><button type="button" data-quote="repairs" data-say="repairs">Repairs and more</button></li>
-        </ul>
-      </nav>
-
-      <div>
-        <h2 data-say="contact">Contact us</h2>
-        <ul>
-          <li><a href="tel:+16479938132">(647) 993-8132</a></li>
-          <li><a data-email></a></li>
-          <li>60 Nugget Ave, Unit 1<br>Scarborough, ON M1S 3A9</li>
-          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=60+Nugget+Ave+Unit+1+Scarborough+ON+M1S+3A9" target="_blank" rel="noopener" data-say="directions">Get directions</a></li>
-          <li><span data-say="hours">Hours</span>: <span data-say="hoursText">Mon–Fri, 9 am – 5 pm</span></li>
-        </ul>
-      </div>
+  <!-- QUOTE STEPS: Back and Next, always in the same place at the bottom of the screen -->
+  <div class="action-bar" id="action-bar" hidden>
+    <p class="action-summary" id="action-summary"></p>
+    <p class="action-reason" id="action-reason" hidden></p>
+    <div class="action-buttons">
+      <button type="button" class="button quiet" id="action-back" data-say="back">Back</button>
+      <button type="button" class="button" id="action-next"></button>
     </div>
+  </div>
 
-    <div class="footer-bottom">
-      <p>© 2026 Hercules Stainless Steel Fabrication Inc. <span data-say="rights">All rights reserved.</span></p>
-      <div class="footer-links">
-        <button type="button" data-open="privacy" data-say="privacy">Privacy</button>
-        <button type="button" data-open="terms" data-say="terms">Terms of use</button>
-        <button type="button" data-open="accessibility" data-say="accessibility">Accessibility</button>
-        <button type="button" data-cookie-settings data-say="cookieSettings">Cookie settings</button>
-        <a href="#top" data-say="backToTop">Back to top ↑</a>
-      </div>
-    </div>
-  </footer>
+  <!-- HOME PAGE on phones: always at the bottom of the screen -->
+  <div class="phone-bar" id="phone-bar">
+    <a class="call" href="tel:+16479938132">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+      <span data-say="call">Call</span>
+    </a>
+    <a class="button" href="#products" data-start data-say="getQuote">Get a quote</a>
+  </div>
 
-  <!-- COOKIE NOTICE: shown until the visitor picks. Runs from app/analytics.js -->
-  <div class="cookie-notice" id="cookie-notice" role="region" aria-labelledby="cookie-title" hidden>
-    <button type="button" class="close" id="cookie-close" data-say-label="close" aria-label="Close">×</button>
-    <h2 id="cookie-title" data-say="cookieTitle">Cookies</h2>
+  <!-- COOKIE NOTICE: a slim bar, shown until the visitor picks. Runs from app/analytics.js,
+       and only once a Google Analytics ID is set there. -->
+  <div class="cookie-notice" id="cookie-notice" role="region" aria-label="Cookies" data-say-label="cookieTitle" hidden>
     <p>
-      <span data-say="cookieText">We'd like to use cookies to count visits and see which products people look at. They don't tell us who you are.</span>
-      <button type="button" class="link" data-open="privacy" data-say="privacyMore">Learn more</button>
+      <span data-say="cookieText">We'd like to use cookies to count visits. They don't tell us who you are.</span>
+      <button type="button" class="text-button" data-open="privacy" data-say="privacyMore">Learn more</button>
     </p>
     <div class="cookie-buttons">
-      <button type="button" class="button quiet" id="cookie-no" data-say="cookieNo">Decline</button>
-      <button type="button" class="button" id="cookie-yes" data-say="cookieYes">Accept</button>
+      <button type="button" class="button quiet small" id="cookie-no" data-say="cookieNo">Decline</button>
+      <button type="button" class="button quiet small" id="cookie-yes" data-say="cookieYes">Accept</button>
     </div>
   </div>
 
   <!-- NOTES: privacy, terms of use and accessibility. They open from the footer.
        Have a lawyer read these before relying on them. -->
   <dialog id="privacy" class="note" aria-labelledby="privacy-title">
-    <button type="button" class="close" data-close data-say-label="close" aria-label="Close">×</button>
+    <button type="button" class="close" data-close><span class="close-icon" aria-hidden="true">×</span><span data-say="close">Close</span></button>
     <h2 id="privacy-title" data-say="privacy">Privacy</h2>
     <div class="note-text only-en" lang="en">
       <h3>What we collect</h3>
-      <p>When you send a quote request, we get what you type into the form: your name, phone number, email, the product and sizes you chose, and your message. We only ask for what we need to reply.</p>
+      <p>When you send a quote request, we get what you enter: your name, phone number, email, the product, sizes and quantity you chose, your delivery address if you want delivery, your message, and any photos you add. Photos are kept in our Google Drive. We only ask for what we need to reply.</p>
       <h3>Why</h3>
       <p>Only to reply to you, prepare your quote and do the work you order. We don't sell your information or share it with anyone, except Google, which stores and delivers it for us (see below). We won't add you to a mailing list or send you ads.</p>
       <h3>Where it's kept, and for how long</h3>
       <p>Quote requests are saved in a Google Sheets spreadsheet that only our staff can open, and we get a copy by Gmail. Google may store this information outside Canada, including in the United States. We keep quote requests as long as we need them for your quote, your order and the business records the law requires us to keep, and then delete them.</p>
+      <h3>Address search</h3>
+      <p>When you type a delivery address, what you type is sent to Photon, an address search run by komoot in Germany, to suggest matching addresses. It doesn't get your name or any other details. The suggestions come from OpenStreetMap.</p>
       <h3>Cookies and visitor stats</h3>
-      <p>If you accept cookies, we use Google Analytics to count visits and see which products people look at. It doesn't tell us who you are. Google processes this information, including in the United States. If you decline, it doesn't run. The map on this page comes from Google Maps, which may use its own cookies. This site also remembers your language and your cookie choice in your browser; that stays on your device.</p>
+      <p>If you accept cookies, we use Google Analytics to count visits and see which products people look at. It doesn't tell us who you are. Google processes this information, including in the United States. If you decline, it doesn't run. The map on this page comes from Google Maps, which may use its own cookies. This site also remembers your language, your cookie choice and the products you looked at recently and the products on your quote until you send it, and keeps what you type in the quote steps until you close the tab. All of that stays in your browser, on your device.</p>
       <h3>Your choices</h3>
       <p>To see, correct or delete what you've sent us, or to ask a privacy question, email <a data-email></a> or call (647) 993-8132. You can change your cookie choice any time with "Cookie settings" at the bottom of the page.</p>
       <p class="note-date">Last updated: December 2026</p>
     </div>
     <div class="note-text only-zh" lang="zh-CN">
       <h3>我们收集的信息</h3>
-      <p>当您提交询价时，我们会收到您在表格中填写的内容：姓名、电话号码、邮箱、所选产品和尺寸，以及您的留言。我们只收集回复您所需的信息。</p>
+      <p>当您提交询价时，我们会收到您填写的内容：姓名、电话号码、邮箱、所选产品、尺寸和数量、需要送货时的送货地址、您的留言，以及您上传的照片。照片保存在我们的 Google 云端硬盘（Google Drive）中。我们只收集回复您所需的信息。</p>
       <h3>用途</h3>
       <p>仅用于回复您、准备报价以及完成您订购的工作。我们不会出售或与他人分享您的信息，但为我们保存和传送信息的 Google 除外（见下文）。我们不会将您加入邮件列表或向您发送广告。</p>
       <h3>信息存放地点及保存期限</h3>
       <p>询价信息保存在只有我们员工才能打开的 Google 表格（Google Sheets）中，我们也会通过 Gmail 收到一份副本。Google 可能将这些信息存放在加拿大境外，包括美国。我们只在报价、订单及法律要求的业务记录所需期间保存询价信息，之后予以删除。</p>
+      <h3>地址搜索</h3>
+      <p>当您输入送货地址时，您输入的内容会发送到 Photon（由德国 komoot 公司运营的地址搜索服务），以便为您推荐匹配的地址。它不会收到您的姓名或其他信息。推荐的地址来自 OpenStreetMap。</p>
       <h3>Cookie 和访问统计</h3>
-      <p>如果您接受 Cookie，我们会使用 Google Analytics 统计访问次数，了解访客浏览了哪些产品。它不会告诉我们您是谁。Google 会处理这些信息，包括在美国。如果您拒绝，则不会启用。本页的地图来自 Google 地图，它可能会使用自己的 Cookie。本网站还会在您的浏览器中记住您选择的语言和 Cookie 设置，这些信息只保存在您的设备上。</p>
+      <p>如果您接受 Cookie，我们会使用 Google Analytics 统计访问次数，了解访客浏览了哪些产品。它不会告诉我们您是谁。Google 会处理这些信息，包括在美国。如果您拒绝，则不会启用。本页的地图来自 Google 地图，它可能会使用自己的 Cookie。本网站还会记住您选择的语言、Cookie 设置、最近浏览的产品，以及报价单中的产品（提交后清除），并在您关闭标签页之前保留您在询价步骤中填写的内容。这些信息都只保存在您设备上的浏览器中。</p>
       <h3>您的选择</h3>
       <p>如需查看、更正或删除您发送给我们的信息，或有任何隐私问题，请发邮件至 <a data-email></a> 或致电 (647) 993-8132。您可以随时通过页面底部的“Cookie 设置”更改您的选择。</p>
       <p class="note-date">最后更新：2026 年 12 月</p>
@@ -345,7 +615,7 @@
   </dialog>
 
   <dialog id="terms" class="note" aria-labelledby="terms-title">
-    <button type="button" class="close" data-close data-say-label="close" aria-label="Close">×</button>
+    <button type="button" class="close" data-close><span class="close-icon" aria-hidden="true">×</span><span data-say="close">Close</span></button>
     <h2 id="terms-title" data-say="terms">Terms of use</h2>
     <div class="note-text only-en" lang="en">
       <h3>About this site</h3>
@@ -365,7 +635,7 @@
       <h3>Our content</h3>
       <p>The text, pictures, logo and 3D designer on this site belong to Hercules Stainless Steel Fabrication Inc. or are used with permission. Please don't copy them without asking us.</p>
       <h3>Other services</h3>
-      <p>The map is provided by Google Maps, and links may take you to other sites. We aren't responsible for those services.</p>
+      <p>The map is provided by Google Maps, and the address search by Photon and OpenStreetMap. Links may take you to other sites. We aren't responsible for those services.</p>
       <h3>Responsibility</h3>
       <p>As far as the law allows, we aren't responsible for losses that come from using this site. Nothing here limits your rights under Ontario's consumer protection laws.</p>
       <h3>Law</h3>
@@ -391,7 +661,7 @@
       <h3>网站内容</h3>
       <p>本网站的文字、图片、标志和 3D 设计工具归 Hercules Stainless Steel Fabrication Inc. 所有或经授权使用。未经我们同意，请勿复制。</p>
       <h3>第三方服务</h3>
-      <p>地图由 Google 地图提供，部分链接可能会转到其他网站。我们不对这些服务负责。</p>
+      <p>地图由 Google 地图提供，地址搜索由 Photon 和 OpenStreetMap 提供，部分链接可能会转到其他网站。我们不对这些服务负责。</p>
       <h3>责任</h3>
       <p>在法律允许的范围内，我们不对因使用本网站而造成的损失负责。本条款不限制您根据安大略省消费者保护法律享有的权利。</p>
       <h3>适用法律</h3>
@@ -402,83 +672,15 @@
   </dialog>
 
   <dialog id="accessibility" class="note" aria-labelledby="accessibility-title">
-    <button type="button" class="close" data-close data-say-label="close" aria-label="Close">×</button>
+    <button type="button" class="close" data-close><span class="close-icon" aria-hidden="true">×</span><span data-say="close">Close</span></button>
     <h2 id="accessibility-title" data-say="accessibility">Accessibility</h2>
     <div class="note-text only-en" lang="en">
-      <p>We want everyone to be able to use this site. It works with a keyboard and with screen readers, its text is easy to read against the background, and it keeps animation to a minimum if you've asked your device for less motion. The 3D model can be turned with the Top, Front, Left, Right and Back buttons as well as with a mouse or finger.</p>
+      <p>We want everyone to be able to use this site. It works with a keyboard and with screen readers, its text is easy to read against the background, and it keeps animation to a minimum if you've asked your device for less motion. The 3D model can be turned with the Top, Bottom, Front, Left, Right and Back buttons as well as with a mouse or finger.</p>
       <p>If anything on the site is hard to use, or you'd like information in another format, call (647) 993-8132 or email <a data-email></a>, and we'll help you and fix the problem.</p>
     </div>
     <div class="note-text only-zh" lang="zh-CN">
-      <p>我们希望每个人都能方便地使用本网站。网站支持键盘和屏幕阅读器操作，文字与背景对比清晰；如果您在设备上设置了减少动画，网站也会尽量减少动画效果。除了用鼠标或手指拖动，您还可以用“俯视、正视、左视、右视、后视”按钮查看 3D 模型。</p>
+      <p>我们希望每个人都能方便地使用本网站。网站支持键盘和屏幕阅读器操作，文字与背景对比清晰；如果您在设备上设置了减少动画，网站也会尽量减少动画效果。除了用鼠标或手指拖动，您还可以用“俯视、仰视、正视、左视、右视、后视”按钮查看 3D 模型。</p>
       <p>如果网站有任何难以使用的地方，或者您需要其他形式的信息，请致电 (647) 993-8132 或发邮件至 <a data-email></a>，我们会为您提供帮助并解决问题。</p>
-    </div>
-  </dialog>
-
-  <!-- Phones only: always at the bottom of the screen -->
-  <div class="phone-bar">
-    <a class="button quiet" href="tel:+16479938132" data-say="call">Call</a>
-    <button type="button" class="button" data-quote="any" data-say="getQuote">Get a quote</button>
-  </div>
-
-  <!-- QUOTE FORM: opens over the page. Runs from app/quote.js -->
-  <dialog id="quote" aria-labelledby="quote-title">
-    <button type="button" class="close" id="quote-close" data-say-label="close" aria-label="Close">×</button>
-
-    <form id="quote-form" novalidate>
-      <h2 id="quote-title" data-say="getQuote">Get a quote</h2>
-      <label for="quote-product" data-say="productLabel">Product</label>
-      <select id="quote-product" aria-describedby="quote-product-error"></select>
-      <p class="field-error" id="quote-product-error" hidden></p>
-      <p class="quote-details" id="quote-details" hidden></p>
-
-      <label for="quote-name" data-say="yourName">Your name</label>
-      <input id="quote-name" autocomplete="name" aria-describedby="quote-name-error">
-      <p class="field-error" id="quote-name-error" hidden></p>
-
-      <div class="quote-pair">
-        <div>
-          <label for="quote-phone" data-say="phone">Phone number</label>
-          <input id="quote-phone" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="14" placeholder="(xxx)-xxx-xxxx" aria-describedby="quote-phone-error">
-          <p class="field-error" id="quote-phone-error" hidden></p>
-        </div>
-        <div>
-          <label for="quote-email" data-say="email">Email</label>
-          <input id="quote-email" type="email" autocomplete="email" aria-describedby="quote-email-error">
-          <p class="field-error" id="quote-email-error" hidden></p>
-        </div>
-      </div>
-
-      <label for="quote-notes" data-say="notes">Anything else? (optional)</label>
-      <textarea id="quote-notes" rows="3"></textarea>
-
-      <p class="quote-hint"><span data-say="picturesHint">Have pictures or drawings? Email them to</span> <a data-email></a></p>
-
-      <!-- Hidden from people. Spam robots fill it in, which gives them away. -->
-      <div class="trap" aria-hidden="true"><input id="quote-trap" tabindex="-1" autocomplete="off"></div>
-
-      <p class="quote-consent">
-        <span data-say="consent">By sending this, you agree that we can contact you about your request.</span>
-        <button type="button" class="link" data-open="privacy" data-say="privacy">Privacy</button>
-      </p>
-      <button type="submit" class="button" id="quote-send" data-say="send">Send request</button>
-    </form>
-
-    <div id="quote-sent" tabindex="-1" hidden>
-      <h2 data-say="sentTitle">Request sent</h2>
-      <p id="quote-sent-text"></p>
-      <p><span data-say="picturesAfter">Pictures or drawings? Email them to</span> <a data-email></a><span data-say="picturesAfterEnd">, with your name.</span></p>
-      <button type="button" class="button" id="quote-done" data-say="done">Done</button>
-    </div>
-
-    <div id="quote-problem" tabindex="-1" hidden>
-      <h2 id="quote-problem-title"></h2>
-      <p data-say="problemText"></p>
-      <p class="quote-ways">
-        <a href="tel:+16479938132">(647) 993-8132</a>
-        <a id="quote-mail" data-email></a>
-      </p>
-      <pre id="quote-copy"></pre>
-      <button type="button" class="button quiet" id="quote-back" data-say="back">Back</button>
     </div>
   </dialog>
 
@@ -495,15 +697,20 @@
   <script src="templates/sink.js"></script>
   <script src="templates/shelf.js"></script>
   <script src="templates/air-duct.js"></script>
+  <script src="templates/water-tank.js"></script>
   <script src="templates/handrail.js"></script>
 
   <!-- 4. The app -->
+  <script src="app/catalog.js"></script>
   <script src="app/design-code.js"></script>
+  <script src="app/cart.js"></script>
   <script src="app/viewer.js"></script>
   <script src="app/email.js"></script>
   <script src="app/analytics.js"></script>
-  <script src="app/quote.js"></script>
   <script src="app/app.js"></script>
-  <script src="app/pages.js"></script>
+  <script src="app/quote.js"></script>
+  <script src="app/recent.js"></script>
+  <script src="app/search.js"></script>
+  <script src="app/flow.js"></script>
 </body>
 </html>
