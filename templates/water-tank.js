@@ -29,7 +29,6 @@ FabShop.addTemplate({
       id: "size", label: { en: "Size", zh: "尺寸" }, start: "18x18x15",
       list: [
         { value: "18x18x15", label: { en: "18\" × 18\" × 15\"", zh: "18\" × 18\" × 15\"" } },
-        { value: "24x24x15", label: { en: "24\" × 24\" × 15\"", zh: "24\" × 24\" × 15\"" } },
       ],
     },
   ],

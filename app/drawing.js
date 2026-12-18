@@ -78,12 +78,19 @@ FabShop.drawing = (function () {
       (depths[i] / 16777216 + depths[i + 1] / 65536 + depths[i + 2] / 256 + depths[i + 3]) / 256;
     const depthStep = 0.25 / (camera.far - camera.near); // a quarter inch in front of something else
     const isPart = (i) => normals[i + 3] > 0;
+    // A surface seen at a steep angle gets deeper from one pixel to the next; that's
+    // not a step between two parts. How much deeper, per pixel, from which way it faces:
+    const pixelDepth = 1 / pixelsPerInch / (camera.far - camera.near);
+    const slope = (i) => {
+      const [nx, ny, nz] = [0, 1, 2].map((k) => normals[i + k] / 127.5 - 1);
+      return Math.hypot(nx, ny) / Math.max(0.05, Math.abs(nz));
+    };
     function differs(a, b) {
       if (isPart(a) !== isPart(b)) return true;
       if (!isPart(a)) return false;
       let dot = 0;
       for (let k = 0; k < 3; k++) dot += (normals[a + k] / 127.5 - 1) * (normals[b + k] / 127.5 - 1);
-      return dot < 0.9 || Math.abs(depthAt(a) - depthAt(b)) > depthStep;
+      return dot < 0.9 || Math.abs(depthAt(a) - depthAt(b)) > depthStep + 1.5 * pixelDepth * slope(a);
     }
 
     // Lines two pixels wide, so they print clearly.
@@ -253,7 +260,11 @@ FabShop.drawing = (function () {
     dimension(layer, onTop([x[0], 0, frontZ]), onTop([x[1], 0, frontZ]), [0, 1], 0.3 + (onTop([0, 0, bounds.max.z])[1] - onTop([0, 0, frontZ])[1]), inches(length));
     dimension(layer, onTop([bounds.max.x, 0, backZ]), onTop([bounds.max.x, 0, frontZ]), [1, 0], 0.3, inches(width));
     // Front view: length along the floor, heights up the left side.
-    dimension(layer, onFront([x[0], y[0], 0]), onFront([x[1], y[0], 0]), [0, 1], 0.3, inches(length));
+    // Parts measured left to right, such as a sink's drainboards, sit next to the floor;
+    // the overall length moves out below them.
+    const spans = (size && size.spans) || [];
+    spans.forEach((span) => dimension(layer, onFront([span.x[0], y[0], 0]), onFront([span.x[1], y[0], 0]), [0, 1], 0.3, inches(span.x[1] - span.x[0])));
+    dimension(layer, onFront([x[0], y[0], 0]), onFront([x[1], y[0], 0]), [0, 1], spans.length ? 0.6 : 0.3, inches(length));
     const leftEdge = onFront([bounds.min.x, 0, 0])[0];
     const heightAt = (point) => [leftEdge, onFront(point)[1]];
     dimension(layer, heightAt([0, y[0], 0]), heightAt([0, y[1], 0]), [-1, 0], 0.3, inches(height));

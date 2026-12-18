@@ -39,9 +39,10 @@ FabShop.designCode = (function () {
       const asked = code.get(choice.id);
       const match = list.find((entry) => String(entry.value) === asked);
       if (match) values[choice.id] = match.value;
-      if (!list.some((entry) => entry.value === values[choice.id])) {
-        // Not on the list: take the closest one that is.
-        const distance = (entry) => (typeof entry.value === "number" ? Math.abs(entry.value - values[choice.id]) : 0);
+      const wanted = match ? values[choice.id] : Number.isFinite(parseFloat(asked)) ? parseFloat(asked) : values[choice.id];
+      if (!list.some((entry) => entry.value === wanted)) {
+        // Not on the list (such as an old link for 3 bowls): take the closest one that is.
+        const distance = (entry) => (typeof entry.value === "number" ? Math.abs(entry.value - wanted) : 0);
         values[choice.id] = list.reduce((best, entry) => (distance(entry) < distance(best) ? entry : best)).value;
       }
     }

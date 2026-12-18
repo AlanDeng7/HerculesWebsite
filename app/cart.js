@@ -19,7 +19,7 @@ FabShop.cart = (function () {
       const design = FabShop.designCode.decode(item.code);
       return !!design && design.template.id === entry.design && !design.template.comingSoon;
     }
-    return !entry.design && typeof item.text === "string";
+    return typeof item.text === "string"; // described in words
   }
 
   function read() {

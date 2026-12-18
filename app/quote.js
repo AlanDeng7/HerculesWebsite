@@ -64,6 +64,9 @@ FabShop.quoteService = {
   const POSTAL = /^[A-Z]\d[A-Z] ?\d[A-Z]\d$/i;
   const delivering = () => document.querySelector('[name="get-it"]:checked').value === "delivery";
   const inCanada = () => /^(canada|ca)$/i.test(value("quote-country"));
+  // We deliver and install in Ontario only. Ontario postal codes start with K, L, M, N or P.
+  const inOntario = () => /^(on|ont|ontario)$/i.test(value("quote-province"));
+  const ONTARIO_POSTAL = /^[KLMNP]/i;
 
   // Inches typed as 36, 36.5, 36 1/2 or 1/2, with or without the " mark.
   function readInches(text) {
@@ -86,9 +89,22 @@ FabShop.quoteService = {
     "rough-height": roughRule("rough-height"),
     "quote-street": () => (delivering() && value("quote-street").length < 3 ? "streetError" : ""),
     "quote-city": () => (delivering() && !value("quote-city") ? "cityError" : ""),
-    "quote-province": () => (delivering() && !value("quote-province") ? "provinceError" : ""),
-    "quote-postal": () => (delivering() && (!value("quote-postal") || (inCanada() && !POSTAL.test(value("quote-postal")))) ? "postalError" : ""),
-    "quote-country": () => (delivering() && !value("quote-country") ? "countryError" : ""),
+    "quote-province": () => {
+      if (!delivering()) return "";
+      if (!value("quote-province")) return "provinceError";
+      return inOntario() ? "" : "ontarioError";
+    },
+    "quote-postal": () => {
+      if (!delivering()) return "";
+      const postal = value("quote-postal");
+      if (!postal || !POSTAL.test(postal)) return "postalError";
+      return ONTARIO_POSTAL.test(postal) ? "" : "ontarioPostalError";
+    },
+    "quote-country": () => {
+      if (!delivering()) return "";
+      if (!value("quote-country")) return "countryError";
+      return inCanada() ? "" : "ontarioError";
+    },
     "quote-name": () => (value("quote-name") ? "" : "nameError"),
     // A phone number or an email is enough, but whatever they enter has to work.
     "quote-phone": () => {
@@ -106,7 +122,7 @@ FabShop.quoteService = {
   const reasons = {
     describeError: "reasonDescribe", roughError: "reasonRough", qtyError: "reasonQty",
     streetError: "reasonAddress", cityError: "reasonAddress", provinceError: "reasonAddress", countryError: "reasonAddress",
-    postalError: "reasonPostal", nameError: "reasonName", reachError: "reasonReach", phoneError: "reasonPhone", emailError: "reasonEmail",
+    postalError: "reasonPostal", ontarioError: "reasonOntario", ontarioPostalError: "reasonOntario", nameError: "reasonName", reachError: "reasonReach", phoneError: "reasonPhone", emailError: "reasonEmail",
   };
   const addressBoxes = ["quote-street", "quote-city", "quote-province", "quote-postal", "quote-country"];
   let quantityBoxes = []; // the ids of the quantity boxes on the list
@@ -201,6 +217,7 @@ FabShop.quoteService = {
   const roughBoxes = ["length", "width", "height"];
   // What's in the boxes, saved on the product being changed, or as a draft of a new one
   function saveDescribed() {
+    if (!editing && !product) return; // not on the describe step
     const text = $("describe-text").value;
     const rough = Object.fromEntries(roughBoxes.map((name) => [name, $(`rough-${name}`).value]));
     if (editing) cart.update(editing, { text, rough });
@@ -334,13 +351,34 @@ FabShop.quoteService = {
   cart.onChange(() => {
     const ids = cart.list().map((item) => item.id).join(",");
     if (ids !== shownIds && !$("step-details").hidden) showCart();
+    showGetIt();
     showSummaries();
   });
 
   // ---- Step 3: pickup or delivery ----
 
   const getIt = [...document.querySelectorAll('[name="get-it"]')];
-  // Only a choice that's offered (delivery can be turned off in index.html)
+
+  // Delivery comes with installation, and only for water tanks: offered while one is on
+  // the list. A list of only water tanks needs no photos (they come in set sizes).
+  const hasTank = () => cart.list().some((item) => item.key === "tanks");
+  function showGetIt() {
+    const tank = hasTank();
+    const items = cart.list();
+    $("get-it-delivery").disabled = !tank;
+    $("delivery-name").dataset.say = tank ? "deliveryInstall" : "delivery";
+    $("delivery-text").dataset.say = tank ? "deliveryInstallText" : "deliveryOff";
+    $("delivery-name").textContent = say($("delivery-name").dataset.say);
+    $("delivery-text").textContent = say($("delivery-text").dataset.say);
+    $("quote-photos-block").hidden = items.length > 0 && items.every((item) => item.key === "tanks");
+    if (!tank && delivering()) {
+      getIt.find((radio) => radio.value === "pickup").checked = true;
+      showAddress();
+      showSummaries();
+    }
+  }
+  showGetIt();
+  // Only a choice that's offered
   if (getIt.some((radio) => radio.value === kept.getIt && !radio.disabled)) {
     getIt.forEach((radio) => (radio.checked = radio.value === kept.getIt));
   }
@@ -577,7 +615,7 @@ FabShop.quoteService = {
     const city = value("quote-city");
     return [
       delivering()
-        ? row(city ? say("deliveryTo", { place: city }) : say("delivery"), say("inQuote"))
+        ? row(city ? say("deliveryInstallTo", { place: city }) : say("deliveryInstall"), say("inQuote"))
         : row(say("pickup"), say("free")),
       row(say("priceTotal"), say("inWrittenQuote"), "total"),
     ];
@@ -639,7 +677,7 @@ FabShop.quoteService = {
     const list = items.length
       ? items.map((item) => (item.qty > 1 ? `${itemName(item)} × ${item.qty}` : itemName(item))).join(", ")
       : say("cartEmptyTitle");
-    return { name: say("detailsTitle"), rest: `${list} · ${say(delivering() ? "delivery" : "pickup")}` };
+    return { name: say("detailsTitle"), rest: `${list} · ${say(delivering() ? "deliveryInstall" : "pickup")}` };
   }
 
   // ---- Sending ----
@@ -664,7 +702,7 @@ FabShop.quoteService = {
     const items = cart.list().map(forShop);
     const address = [value("quote-street"), value("quote-unit") && `Unit ${value("quote-unit")}`, value("quote-city"),
       [value("quote-province"), value("quote-postal")].filter(Boolean).join(" "), value("quote-country")].filter(Boolean).join(", ");
-    const delivery = delivering() ? `Delivery to ${address}` : "Pickup";
+    const delivery = delivering() ? `Delivery and installation to ${address}` : "Pickup";
     const shopPage = new URL("shop.html", location.href).href;
     // Everything in words too: kept by an older copy of the sheet script, and used
     // when the request has to be emailed instead
@@ -709,7 +747,8 @@ FabShop.quoteService = {
       _gotcha: $("quote-trap").value,
     }).forEach(([key, text]) => text && body.append(key, text)); // leave out blanks
     // Photos as photo1, photo2, ...: the picture data only, without "data:image/jpeg;base64,"
-    photos.forEach((photo, i) => body.append(`photo${i + 1}`, photo.data.split(",")[1]));
+    // Photos only go with the request while they're asked for (not for a list of only water tanks)
+    if (!$("quote-photos-block").hidden) photos.forEach((photo, i) => body.append(`photo${i + 1}`, photo.data.split(",")[1]));
 
     sending = true;
     FabShop.flow.refresh();

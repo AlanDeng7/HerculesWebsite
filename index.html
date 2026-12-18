@@ -186,11 +186,11 @@
               <span class="tile-text" data-say="tanksText">Steamer water tanks in standard sizes.</span>
               <span class="tile-tag" data-say="tag3d">Design in 3D</span>
             </a></li>
-            <li data-product="cabinets"><a class="tile" href="#describe-cabinets">
+            <li data-product="cabinets"><a class="tile" href="#design-cabinet">
               <img src="assets/products/cabinet.jpg" alt="" data-say-alt="cabinetsAlt" width="748" height="600" loading="lazy" decoding="async">
               <span class="tile-name" data-say="cabinets">Cabinets</span>
               <span class="tile-text" data-say="cabinetsText">Closed storage that keeps out dust and moisture.</span>
-              <span class="tile-tag" data-say="tagDescribe">Describe it</span>
+              <span class="tile-tag" data-say="tag3d">Design in 3D</span>
             </a></li>
             <li data-product="hoods"><a class="tile" href="#describe-hoods">
               <img src="assets/products/kitchen-hood.jpg" alt="" data-say-alt="hoodsAlt" width="748" height="600" loading="lazy" decoding="async">
@@ -407,11 +407,11 @@
               <input type="radio" name="get-it" value="pickup" checked>
               <span><strong data-say="pickup">Pickup</strong><span data-say="pickupText">Free. From our shop at 60 Nugget Ave, Scarborough.</span></span>
             </label>
-            <!-- Delivery isn't offered yet. To offer it, take out "disabled" below and change
-                 "deliveryOff" to "deliveryText"; the address boxes then work as they are. -->
+            <!-- Delivery is only offered with installation, for water tanks: app/quote.js turns it
+                 on, and changes its words, while a water tank is on the list. -->
             <label class="option-card">
-              <input type="radio" name="get-it" value="delivery" disabled>
-              <span><strong data-say="delivery">Delivery</strong><span data-say="deliveryOff">Not available yet. For now, please pick up from our shop.</span></span>
+              <input type="radio" name="get-it" value="delivery" id="get-it-delivery" disabled>
+              <span><strong id="delivery-name" data-say="delivery">Delivery</strong><span id="delivery-text" data-say="deliveryOff">Not available yet. For now, please pick up from our shop.</span></span>
             </label>
           </fieldset>
 
@@ -461,8 +461,9 @@
             </div>
           </div>
 
-          <!-- Photos: made smaller in the browser, then sent with the request -->
-          <div class="field-block">
+          <!-- Photos: made smaller in the browser, then sent with the request.
+               Not asked for when the list is only water tanks (they come in set sizes). -->
+          <div class="field-block" id="quote-photos-block">
             <p class="label" id="quote-photos-label" data-say="photosLabel">Photos or drawings (optional)</p>
             <input id="quote-photos" type="file" accept="image/*" multiple hidden>
             <p class="empty-note" id="quote-photos-empty" data-say="photosEmpty">No photos yet. A photo of the space, or a sketch with sizes, helps us quote faster.</p>
@@ -698,6 +699,7 @@
   <script src="templates/shelf.js"></script>
   <script src="templates/air-duct.js"></script>
   <script src="templates/water-tank.js"></script>
+  <script src="templates/cabinet.js"></script>
   <script src="templates/handrail.js"></script>
 
   <!-- 4. The app -->

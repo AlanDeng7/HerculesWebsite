@@ -82,7 +82,7 @@
 
   function measurements(values, item = template) {
     if (!showDimensions || !item.measure) return null;
-    const { x, y, z, labels = {}, above = [] } = item.measure(values, item.settings);
+    const { x, y, z, labels = {}, above = [], spans = [] } = item.measure(values, item.settings);
     const text = (name, [from, to]) =>
       `${language.pick(labels[name] || language.words[name])} ${formatInches(to - from)}`;
     return {
@@ -90,6 +90,8 @@
       labels: { length: text("length", x), width: text("width", z), height: text("height", y) },
       // Extra heights stacked on top of the height line, such as a backsplash.
       above: above.map((part) => ({ ...part, label: `${language.pick(part.label)} ${formatInches(part.y[1] - part.y[0])}` })),
+      // Parts measured left to right, such as a sink's drainboards
+      spans: spans.map((span) => ({ ...span, label: `${language.pick(span.label)} ${formatInches(span.x[1] - span.x[0])}` })),
     };
   }
 

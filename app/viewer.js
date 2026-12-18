@@ -212,10 +212,17 @@ FabShop.createViewer = function (container, embedded = false) {
       dimension(`above${i}`, toCamera.y, part.y.map((value) => [at[0], value, at[1]]),
         facingSide ? [0, 0, away] : [-outX, 0, 0], part.label);
     });
+    // Parts measured left to right, such as a sink's drainboards: just above them.
+    const spans = measure.spans || [];
+    spans.forEach((span, i) => {
+      dimension(`span${i}`, toCamera.x, span.x.map((value) => [value, span.y, span.z]), [0, gap * 0.5, 0], span.label);
+    });
     // Hide lines left over from a product that had more of them.
-    for (let i = above.length; measureParts[`above${i}`]; i++) {
-      const { main, ends, label } = measureParts[`above${i}`];
-      [main, ...ends, label].forEach((node) => (node.style.display = "none"));
+    for (const [name, used] of [["above", above.length], ["span", spans.length]]) {
+      for (let i = used; measureParts[`${name}${i}`]; i++) {
+        const { main, ends, label } = measureParts[`${name}${i}`];
+        [main, ...ends, label].forEach((node) => (node.style.display = "none"));
+      }
     }
   }
 
@@ -407,11 +414,43 @@ FabShop.makeShapes = function (group, surface, edges, shadows = false) {
       add(geometry).position.z = z[0];
     },
 
+    // Any outline, drawn in z (back to front) and y, stretched from left to right:
+    // side({ points: [[z, y], [z, y], ...], x: [from, to] })   for bends seen from the side,
+    // such as a backsplash with a sloped top
+    side({ points, x }) {
+      const outline = new THREE.Shape(points.map(([z, y]) => new THREE.Vector2(z, y)));
+      const geometry = new THREE.ExtrudeGeometry(outline, { depth: x[1] - x[0], bevelEnabled: false });
+      geometry.rotateY(-Math.PI / 2); // the outline's first number becomes z, stretched toward -x
+      const uv = geometry.attributes.uv;
+      for (let i = 0; i < uv.array.length; i++) uv.array[i] /= 48;
+      add(geometry).position.x = x[1];
+    },
+
+    // A thin flat sheet through any corner points (all in one plane), at any angle,
+    // such as a triangle bracket inside a door: flat({ points: [[x, y, z], [x, y, z], [x, y, z], ...] })
+    flat({ points }) {
+      const corners = points.map((point) => new THREE.Vector3(...point));
+      const geometry = new THREE.BufferGeometry().setFromPoints(
+        corners.slice(1, -1).flatMap((corner, i) => [corners[0], corner, corners[i + 2]]));
+      geometry.computeVertexNormals();
+      add(geometry, bothSides());
+    },
+
+    // A round part turned on an upright line, such as a foot insert:
+    // round({ at: [x, z], points: [[radius, y], [radius, y], ...] })   from the bottom up
+    round({ at, points }) {
+      const geometry = new THREE.LatheGeometry(points.map(([r, y]) => new THREE.Vector2(r, y)), 32);
+      add(geometry).position.set(at[0], 0, at[1]);
+    },
+
     // A flat sheet lying level, with round holes cut through it:
     // plate({ x: [from, to], y: [from, to], z: [from, to], holes: [[x, z, diameter], ...] })
-    plate({ x, y, z, holes = [] }) {
+    // Or any outline seen from above, instead of x and z: plate({ points: [[x, z], ...], y }),
+    // such as a door swung open at an angle.
+    plate({ x, y, z, holes = [], points }) {
       // Drawn flat in x and z, then stood up the right way: the outline's second number becomes z.
-      const outline = new THREE.Shape([[x[0], z[0]], [x[1], z[0]], [x[1], z[1]], [x[0], z[1]]].map(([a, b]) => new THREE.Vector2(a, b)));
+      const corners = points || [[x[0], z[0]], [x[1], z[0]], [x[1], z[1]], [x[0], z[1]]];
+      const outline = new THREE.Shape(corners.map(([a, b]) => new THREE.Vector2(a, b)));
       holes.forEach(([centerX, centerZ, diameter]) => {
         const hole = new THREE.Path();
         hole.absarc(centerX, centerZ, diameter / 2, 0, Math.PI * 2, true);
